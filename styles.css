@@ -1,0 +1,397 @@
+/* Remove default tap highlight box on mobile/touch screens */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Base Accessibility Focus Indicator */
+button:focus-visible,
+.gender-btn:focus-visible,
+.scale-btn:focus-visible {
+  outline: 2px solid #2e7d32;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   GLOBAL / BASE REFINEMENTS
+   ========================================================================== */
+
+/* Remove delay on double-tap for interactive elements */
+button, 
+.gender-btn, 
+.nav-btn, 
+.scale-btn {
+  touch-action: manipulation;
+}
+
+/* Base Accessibility Focus Indicator */
+button:focus-visible,
+.gender-btn:focus-visible,
+.scale-btn:focus-visible {
+  outline: 2px solid #2e7d32;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   STEP 1: MAIN PAGE STYLES
+   ========================================================================== */
+
+/* Main Page Heading */
+.main-heading {
+  font-size: 2.5rem; /* Increased size for the full heading sentence */
+  font-weight: 700;   /* Keeps the sentence bold and emphasized */
+  line-height: 1.3;
+  margin-bottom: 1.7rem;
+}
+
+.highlight-green {
+  color: #2e7d32;
+  font-weight: inherit;
+  font-size: inherit;
+}
+
+.intro-body p {
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  color: #333333;
+}
+
+/* Gender Selection Buttons */
+.gender-selection-block {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.gender-prompt {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.gender-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.gender-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333333;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+}
+
+.gender-btn.btn-male:hover {
+  background-color: #2196f3;
+  border-color: #1976d2;
+  color: #ffffff;
+}
+
+.gender-btn.btn-female:hover {
+  background-color: #e91e63;
+  border-color: #c2185b;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   STEP 2: TEST GUIDANCE STYLES
+   ========================================================================== */
+
+.guidance-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.guidance-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.tick-icon {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.guidance-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #2c3e50;
+}
+
+.action-block {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.start-btn {
+  padding: 0.9rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2e7d32;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.start-btn:hover {
+  background-color: #1b5e20;
+}
+
+/* ==========================================================================
+   STEP 3: ASSESSMENT / QUIZ PAGE STYLES
+   ========================================================================== */
+
+/* Main Assessment Container */
+#quiz-screen {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Individual Question Card */
+.question-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.question-header {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #2e7d32;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+/* Single Statement Layout (Centered & Smaller Font) */
+.single-statement {
+  font-size: 0.95rem; /* Reduced from 1.1rem */
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+  line-height: 1.5;
+  margin: 1rem auto 1.25rem;
+  max-width: 600px;
+  padding: 0 0.5rem;
+}
+
+/* Question Scale Container */
+.scale-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  max-width: 520px;
+  margin: 1.25rem auto 0;
+}
+
+/* Top Scale Legend Section */
+.scale-legend-container {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.legend-instruction {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1a202c;
+  margin-bottom: 1rem;
+}
+
+.legend-scale-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 580px;
+  margin: 0 auto;
+  gap: 0.5rem;
+}
+
+.legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.legend-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #2e7d32;
+  background-color: #ffffff;
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.legend-label {
+  font-size: 0.825rem;
+  color: #4a5568;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Navigation Buttons */
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nav-btn {
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  background-color: #ffffff;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-btn.primary {
+  background-color: #2e7d32;
+  color: #ffffff;
+  border: none;
+}
+
+.nav-btn.primary:hover:not(:disabled) {
+  background-color: #1b5e20;
+}
+
+.nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   QUESTION CIRCLES & SELECTION STATES
+   ========================================================================== */
+
+.scale-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  max-width: 520px;
+  margin: 1.25rem auto 0;
+}
+
+/* Target scale button explicitly within container to remove !important flags */
+.scale-container .scale-btn {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  
+  border: 2px solid #a0aec0;
+  background-color: #ffffff;
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease-in-out;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+/* Hover/Focus State */
+.scale-container .scale-btn:hover {
+  border-color: #2e7d32;
+  color: #2e7d32;
+  background-color: #f1f8e9;
+  box-shadow: 0 0 10px rgba(46, 125, 50, 0.75), 0 0 18px rgba(46, 125, 50, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Selected State */
+.scale-container .scale-btn.selected {
+  background-color: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(46, 125, 50, 0.85);
+  transform: scale(1.05);
+}
+
+
+/* Responsive Styles */
+@media (max-width: 480px) {
+  .legend-circle {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+  
+  .legend-label {
+    font-size: 0.725rem;
+  }
+
+  .scale-container {
+    gap: 0.75rem;
+  }
+  
+  .scale-container .scale-btn {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    font-size: 0.95rem;
+  }
+
+  .scale-container .scale-btn.selected {
+    font-size: 1rem;
+  }
+}
