@@ -41,51 +41,38 @@ const questions = [
   { id: 29, text: "I don't feel the need to blend in with others." },
   { id: 30, text: "I am willing to take responsibility for caring for others." },
 
-  // Block 4 (Questions 31–40)
-  { id: 31, text: "Even without others involved, I can organize my time well." },
-  { id: 32, text: "For many things, I find experiencing them with others more interesting." },
-  { id: 33, text: "I continuously seek out new hobbies, topics, or foods to gain new experiences." },
-  { id: 34, text: "Tense or emotional situations tend to linger with me long after they are over." },
-  { id: 35, text: "I feel emotions deeply and tend to reflect on what they mean to me." },
-  { id: 36, text: "I naturally look for patterns and connections between seemingly unrelated events." },
-  { id: 37, text: "Even when facing roadblocks, I maintain a steady pace to press forward." },
-  { id: 38, text: "I feel most comfortable when my day-to-day responsibilities follow a consistent structure." },
-  { id: 39, text: "In discussions, I feel comfortable openly sharing my unique viewpoints." },
-  { id: 40, text: "I usually pay attention to the needs of others and am willing to provide support." },
-
-  // Block 5 (Reverse Scored Items: Questions 41–50)
-  { id: 41, text: "I feel uneasy when I have to make an important decision without any guidance." },
-  { id: 42, text: "Spending a lot of time with people leaves me feeling drained." },
-  { id: 43, text: "I feel uncomfortable when things are unpredictable." },
-  { id: 44, text: "I often miss subtle social cues that others pick up on." },
-  { id: 45, text: "I prefer to keep my emotional life private and unexamined." },
-  { id: 46, text: "I prefer practical answers over exploring deeper meanings." },
-  { id: 47, text: "I often procrastinate when I need to start something." },
-  { id: 48, text: "I get bored easily with the same routine." },
-  { id: 49, text: "I often hide my true opinions to avoid standing out." },
-  { id: 50, text: "I find it hard to prioritize others' needs over my own." }
+  // Block 4 (Reverse Scored Items: Questions 31–40)
+  { id: 31, text: "I feel uneasy when I have to make an important decision without any guidance." },
+  { id: 32, text: "Spending a lot of time with people leaves me feeling drained." },
+  { id: 33, text: "I feel uncomfortable when things are unpredictable." },
+  { id: 34, text: "I often miss subtle social cues that others pick up on." },
+  { id: 35, text: "I prefer to keep my emotional life private and unexamined." },
+  { id: 36, text: "I prefer practical answers over exploring deeper meanings." },
+  { id: 37, text: "I often procrastinate when I need to start something." },
+  { id: 38, text: "I get bored easily with the same routine." },
+  { id: 39, text: "I often hide my true opinions to avoid standing out." },
+  { id: 40, text: "I find it hard to prioritize others' needs over my own." }
 ];
 
-// Scrambled Mapping for 10 Interleaved Dimensions
+// Scrambled Mapping for 10 Interleaved Dimensions (4 items per dimension)
 const SCRAMBLED_DIMENSIONS = {
-  IND: [1, 11, 21, 31, 41],
-  SOC: [2, 12, 22, 32, 42],
-  EXP: [3, 13, 23, 33, 43],
-  SEN: [4, 14, 24, 34, 44],
-  EMO: [5, 15, 25, 35, 45],
-  INS: [6, 16, 26, 36, 46],
-  ACT: [7, 17, 27, 37, 47],
-  STA: [8, 18, 28, 38, 48],
-  SLF: [9, 19, 29, 39, 49],
-  NUR: [10, 20, 30, 40, 50]
+  IND: [1, 11, 21, 31],
+  SOC: [2, 12, 22, 32],
+  EXP: [3, 13, 23, 33],
+  SEN: [4, 14, 24, 34],
+  EMO: [5, 15, 25, 35],
+  INS: [6, 16, 26, 36],
+  ACT: [7, 17, 27, 37],
+  STA: [8, 18, 28, 38],
+  SLF: [9, 19, 29, 39],
+  NUR: [10, 20, 30, 40]
 };
 
-// Set of Questions that require reverse scoring calculation
-const REVERSE_SCORED_IDS = new Set([41, 42, 43, 44, 45, 46, 47, 48, 49, 50]);
+// Set of Questions that require reverse scoring calculation (Now IDs 31–40)
+const REVERSE_SCORED_IDS = new Set([31, 32, 33, 34, 35, 36, 37, 38, 39, 40]);
 
 // Helper Function: Calculates effective score for any question ID
 function getEffectiveScore(questionId, userRating) {
-
   if (REVERSE_SCORED_IDS.has(questionId)) {
     return 6 - userRating;
   }
@@ -111,7 +98,7 @@ const ANIMALS = [
 let selectedGender = "";
 let currentPage = 0;
 const pageSize = 5;
-const totalPages = Math.ceil(questions.length / pageSize); // 10 Pages
+const totalPages = Math.ceil(questions.length / pageSize); // 8 Pages
 const userAnswers = {};
 
 // Function to handle proceeding from Step 1 to Step 2

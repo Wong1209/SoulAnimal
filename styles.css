@@ -239,7 +239,7 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 1;
+  gap: 0 !important; /* Reset gap to 0 */
 }
 
 .legend-circle {
@@ -283,6 +283,73 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
 
 .start-btn:hover {
   background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   STEP 3: TOP SCALE LEGEND CONTAINER
+   ========================================================================== */
+
+/* Outer white card container */
+.scale-legend-container {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px !important; /* Compact vertical padding */
+  margin-top: 8px !important;    /* Brings box closer to the progress header */
+  margin-bottom: 16px !important; /* Gap before question cards */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* "For each question, select one of the five circles." */
+.legend-instruction {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 8px !important; /* Reduced space before circles */
+}
+
+/* Horizontal flex row holding circles 1-5 */
+.legend-scale-row {
+  display: flex;
+  justify-content: center; /* Centers the whole scale group */
+  align-items: flex-start; /* Aligns circles along the top */
+  gap: 8px !important;     /* Uniform gap between each column */
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Individual column (Circle + Text Label) */
+.legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 45px !important;  /* Forces every column to have the EXACT same width */
+  text-align: center;
+}
+
+/* Numbered Circle (1, 2, 3, 4, 5) */
+.legend-circle {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.95rem;
+  background-color: #ffffff;
+}
+
+/* Text Labels ("Very disagree", "Agree", etc.) */
+.legend-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0 !important;
 }
 
 /* ==========================================================================
@@ -439,14 +506,32 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
 }
 
 /* ==========================================================================
-   MOBILE LAYOUT STYLES (Applies ONLY to screens 768px wide or smaller)
+   MOBILE LAYOUT STYLES (Applies ONLY to screens narrower than 768px)
    ========================================================================== */
-@media (max-width: 768px) {
-  /* 1. Remove padding and margin from body and html */
-  html,
-  body {
+/* 1. Reduce padding on the parent hero-card container */
+@media (max-width: 767.98px) {
+  .hero-card {
+    padding: 1.5rem 0.75rem; /* Reduced horizontal padding from 1.5rem to 0.75rem */
+  }
+
+  /* 2. Make the question/instruction cards wider */
+  .question-card, 
+  .instruction-card,
+  .hero-left {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.25rem 0.75rem; /* Compact inner padding gives content more breathing room */
+    box-sizing: border-box;
+  }
+
+  /* 3. Ensure the circles container stretches edge-to-edge inside the card */
+  .options-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     padding: 0;
-    margin: 0;
+    margin: 0 auto;
   }
 
   /* 2. Outer container full viewport width */
@@ -460,10 +545,10 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
   .hero-card {
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Vertically centers content */
-    align-items: center;     /* Horizontally centers content */
-    min-height: 100vh;       /* Fallback for older browsers */
-    min-height: 100dvh;      /* Prevents mobile browser bar jump */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: 2rem 1.5rem;
     box-sizing: border-box;
   }
@@ -478,6 +563,7 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
     justify-content: center;
     align-items: center;
     text-align: center;
+    margin: auto 0;
   }
 
   /* 5. Typography adjustments */
@@ -494,6 +580,7 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
     color: #333333;
     margin-bottom: 2rem;
     max-width: 90%;
+    font-weight: 500;
   }
 
   /* 6. Action Container & Button */
@@ -517,6 +604,51 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
     padding: 0.9rem 1.5rem;
     font-size: 1.1rem;
     border-radius: 10px;
+  }
+
+  /* ==========================================================================
+     6b. Survey/Rating Options (Circles and Labels)
+     ========================================================================== */
+  .options-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    gap: 4px;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .option-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .option-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+  }
+
+  .option-label {
+    font-size: 0.2rem;
+    line-height: 1.15;
+    color: #333333;
+    font-weight: 500;
+    word-wrap: break-word;
+    hyphens: auto;
   }
 
   /* 7. Hide character image completely on mobile */
