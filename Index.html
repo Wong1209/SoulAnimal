@@ -356,32 +356,40 @@
 
   <div class="container">
     <!-- STEP 1: WELCOME LANDING SCREEN -->
-  <!-- Main Page / Landing Screen -->
 <div id="landing-screen" class="hero-card">
-  <div class="hero-content">
-    <h1 class="hero-heading">
-      Your <span class="highlight-green">soul animal</span> is waiting to be discovered.
-    </h1>
+  <!-- Left Side: Text and Buttons -->
+  <div class="hero-left">
+    <div class="hero-content">
+      <h1 class="hero-heading">
+        Your <span class="highlight-green">soul animal</span> is waiting to be discovered.
+      </h1>
+      
+      <p class="hero-subtext">
+        This test reveals some of the inner secrets<br>
+        you may not know about yourself.
+      </p>
 
-    <p class="hero-subtext">
-      With this test, you will discover the animal that reflects your personality.
-    </p>
-
-    <div class="gender-selection-container">
-      <p class="gender-prompt">Start by selecting your gender</p>
-      <div class="gender-buttons">
-        <button type="button" class="gender-btn btn-male" onclick="selectGender('male')">
-          <span class="gender-icon">♂</span> Male
-        </button>
-        <button type="button" class="gender-btn btn-female" onclick="selectGender('female')">
-          <span class="gender-icon">♀</span> Female
-        </button>
+      <div class="gender-selection-container">
+        <p class="gender-prompt">Let's start with your gender:</p>
+        <div class="gender-buttons">
+          <button type="button" class="gender-btn btn-male" onclick="selectGender('male')">
+            <span class="gender-icon">♂</span> Male
+          </button>
+          <button type="button" class="gender-btn btn-female" onclick="selectGender('female')">
+            <span class="gender-icon">♀</span> Female
+          </button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Right Side: Character Image -->  
+<div class="hero-right">
+  <!-- Updated src below: -->
+  <img src="Soul Animal.png" alt="Soul Animal Character" class="hero-image" />
 </div>
 
-
+</div>
 
     <!-- STEP 2: TEST GUIDELINES SCREEN -->
     <div id="guidelines-screen" class="guidelines-screen">
@@ -390,7 +398,7 @@
       <ul class="guidelines-list">
         <li><span class="tick-icon">✔️</span> Answer each question honestly and naturally.</li>
         <li><span class="tick-icon">✔️</span> Choose the answer that feels most like you.</li>
-        <li><span class="tick-icon">✔️</span> It takes about 15 minutes to complete all the questions.</li>
+        <li><span class="tick-icon">✔️</span> Takes about 10 minutes to complete.</li>
       </ul>
 
       <button class="btn btn-primary" onclick="startAssessment()">Start assessment</button>

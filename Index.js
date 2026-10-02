@@ -130,8 +130,18 @@ const userAnswers = {};
 
 function selectGender(gender) {
   selectedGender = gender;
-  document.getElementById("landing-screen").style.display = "none";
-  document.getElementById("guidelines-screen").style.display = "block";
+  
+  // 1. Force hide Step 1 (overriding any CSS !important rule)
+  const landing = document.getElementById("landing-screen");
+  if (landing) {
+    landing.style.setProperty("display", "none", "important");
+  }
+
+  // 2. Force show Step 2
+  const guidelines = document.getElementById("guidelines-screen");
+  if (guidelines) {
+    guidelines.style.setProperty("display", "block", "important");
+  }
 }
 
 

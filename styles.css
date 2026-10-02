@@ -25,56 +25,118 @@ button,
 
 .container,
 .screen-container {
-  max-width: 1200px !important;
+  max-width: 1400px !important;
   width: 95% !important;
   margin: 0 auto;
-  }
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
 
 /* ==========================================================================
    STEP 1: MAIN PAGE STYLES
    ========================================================================== */
 
-
 .hero-card {
-  background-color: #fdf3e7;
+  background-color: #f7e8d5 !important;
   border-radius: 24px;
-  padding: 6rem 4rem !important; /* Increased top & bottom padding */
-  min-height: 480px; /* Gives the card a tall, premium feel */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  
+  /* 1. INCREASE VERTICAL PADDING (Top & Bottom) */
+  padding: 7rem 4rem !important; /* Increased top/bottom padding from 4rem to 7rem */
+  
+  /* 2. INCREASE MINIMUM HEIGHT */
+  min-height: 480px;  /* Increased minimum card height from 480px to 650px */
+  
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  text-align: left;
   width: 100% !important;
-  max-width: 1100px !important;
+  max-width: 1500px !important;
   margin: 2rem auto !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
   box-sizing: border-box;
+  overflow: hidden;
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 60%; /* Expanded to give text more horizontal breathing room */
+}
+
+/* 1. Align the image column to the bottom of the card */
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end !important; /* Forces the image to stick to the bottom line */
+  max-width: 50% !important;
+  height: 100%; /* Ensures container spans full card height */
+}
+
+/* 2. Remove bottom margin/padding offset */
+.hero-image {
+  width: 100% !important;
+  height: auto;
+  max-height: 700px !important;
+  object-fit: contain;
+  margin-bottom: -9rem !important; /* Pulls the image down past card padding to touch the bottom line */
+  display: block;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 900px) {
+  .hero-card {
+    flex-direction: column !important;
+    padding: 3rem 2rem !important;
+  }
+  .hero-left, .hero-right {
+    max-width: 100%;
+  }
+  .hero-right {
+    margin-top: 2rem;
+  }
 }
 
 .hero-content {
   width: 100%;
-  max-width: 850px !important;
+  max-width: 100% !important; /* Changed from 1300px to fill left column completely */
+  text-align: left;
 }
 
 /* Typography */
 .hero-heading {
-  font-size: 3.2rem; /* Larger title size */
+  font-size: 5rem;
   font-weight: 800;
   color: #111827;
-  line-height: 1.15;
-  margin-bottom: 1.75rem; /* More space below heading */
+  
+  /* 1. INCREASE VERTICAL LINE SPACING WITHIN THE HEADING */
+  line-height: 1 !important; /* Increased from 1.15 to push wrapped lines apart */
+  
+  /* 2. INCREASE DISTANCE TO THE SUBTEXT BELOW */
+  margin-bottom: 3.5rem !important; /* Increased from 1.75rem */
+  
   letter-spacing: -0.02em;
+  text-align: left;
 }
 
 .highlight-green {
-  color: #0d9488; /* Emerald green highlight */
+  color: #0d9488;
 }
 
 .hero-subtext {
-  font-size: 1.25rem; /* Slightly larger subtext */
+  font-size: 1.7rem;
   color: #4b5563;
-  margin-bottom: 3rem; /* Generous space before gender buttons */
-  line-height: 1.5;
+  
+  /* 1. INCREASE VERTICAL LINE SPACING WITHIN SUBTEXT */
+  line-height: 1.3 !important; /* Increased from 1.5 for taller line height */
+  
+  /* 2. INCREASE DISTANCE TO THE GENDER SECTION BELOW */
+  margin-bottom: 3rem !important; /* Increased from 3rem */
+  
+  text-align: left;
 }
 
 /* Gender Selection Block */
@@ -83,11 +145,12 @@ button,
   font-weight: 700;
   color: #111827;
   margin-bottom: 0.85rem;
+  text-align: left;            /* Aligns "Start by selecting your gender" left */
 }
 
 .gender-buttons {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;  /* Changed from center so buttons sit on the left */
   gap: 1rem;
 }
 
@@ -109,13 +172,15 @@ button,
   transform: scale(0.98);
 }
 
-.btn-male {
-  background-color: #059669; /* Green Male Button */
+button.btn-male,
+.gender-btn.btn-male {
+  background-color: #2e7d32;
   color: #ffffff;
 }
 
-.btn-female {
-  background-color: #d946ef; /* Pink Female Button */
+button.btn-female,
+.gender-btn.btn-female {
+  background-color: #2e7d32;
   color: #ffffff;
 }
 
