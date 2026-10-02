@@ -114,14 +114,15 @@ const pageSize = 5;
 const totalPages = Math.ceil(questions.length / pageSize); // 10 Pages
 const userAnswers = {};
 
-function selectGender(gender) {
-  selectedGender = gender;
- 
+// Function to handle proceeding from Step 1 to Step 2
+function goToGuidelines() {
+  // 1. Hide Landing Screen (Page 1)
   const landing = document.getElementById("landing-screen");
   if (landing) {
     landing.style.setProperty("display", "none", "important");
   }
 
+  // 2. Show Guidelines Screen (Page 2)
   const guidelines = document.getElementById("guidelines-screen");
   if (guidelines) {
     guidelines.style.setProperty("display", "block", "important");

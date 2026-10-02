@@ -67,35 +67,58 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
 /* ==========================================================================
    STEP 1: HERO / LANDING SCREEN
    ========================================================================== */
+
+   .cta-subtitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #535151; /* Subtle grayish-dark text */
+  margin-bottom: 11px; /* Space between the text and the button */
+  letter-spacing: 0.3px;
+}
+
 .hero-card {
   background-color: var(--hero-bg);
   border-radius: 24px;
-  padding: 5rem 4rem 0rem 4rem;
-  min-height: 520px;
-  display: flex;
-  flex-direction: row;
+  padding: 4rem 4rem 0rem 5rem;
+  min-height: 480px;
+  display: flex !important;
+  flex-direction: row !important;
   justify-content: space-between;
-  align-items: center;
-  text-align: left;
+  align-items: flex-end; /* Aligns image and text content to the bottom baseline */
   width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-  overflow: visible; /* Prevents character image from getting clipped */
+  position: relative;
+  overflow: hidden; /* Keeps image inside the rounded card corners */
 }
 
 .hero-left {
   flex: 1;
   max-width: 55%;
-  padding-bottom: 4rem;
+  padding-bottom: 8rem; /* Keeps text elevated above bottom padding */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero-right {
   flex: 1;
+  max-width: 50%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: flex-end;
-  max-width: 45%;
   height: 100%;
+  margin-right: 40px;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  display: block;
 }
 
 .hero-image {
@@ -111,7 +134,7 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
   font-weight: 800;
   color: var(--text);
   line-height: 1.1;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   letter-spacing: -0.02em;
 }
 
@@ -120,47 +143,37 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
 }
 
 .hero-subtext {
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   color: var(--text-muted);
   line-height: 1.5;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
-.gender-prompt {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 1rem;
-}
 
-.gender-buttons {
-  display: flex;
-  gap: 1rem;
-}
-
-.gender-btn {
+.discover-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 2.25rem;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 700;
-  border: 2px solid var(--primary);
+  padding: 1rem 2.5rem;
   background-color: var(--primary);
   color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
   cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+  transition: all 0.2s ease;
 }
 
-.gender-btn:hover {
+.discover-btn:hover {
   background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 125, 50, 0.45);
 }
 
-.gender-btn:active {
-  transform: scale(0.98);
+.discover-btn:active {
+  transform: translateY(0);
 }
 
 /* ==========================================================================
@@ -422,5 +435,92 @@ button:focus-visible, .gender-btn:focus-visible, .scale-btn:focus-visible {
     height: 36px;
     flex: 0 0 36px;
     font-size: 0.95rem;
+  }
+}
+
+/* ==========================================================================
+   MOBILE LAYOUT STYLES (Applies ONLY to screens 768px wide or smaller)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. Remove padding and margin from body and html */
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  /* 2. Outer container full viewport width */
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  /* 3. Hero Card: Vertical & Horizontal centering */
+  .hero-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically centers content */
+    align-items: center;     /* Horizontally centers content */
+    min-height: 100vh;       /* Fallback for older browsers */
+    min-height: 100dvh;      /* Prevents mobile browser bar jump */
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  /* 4. Content alignment for hero-left */
+  .hero-left {
+    max-width: 100%;
+    width: 100%;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* 5. Typography adjustments */
+  .hero-heading {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+  }
+
+  .hero-subtext {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #333333;
+    margin-bottom: 2rem;
+    max-width: 90%;
+  }
+
+  /* 6. Action Container & Button */
+  .hero-action-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .cta-subtitle {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+  }
+
+  .discover-btn {
+    width: 100%;
+    max-width: 340px;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+
+  /* 7. Hide character image completely on mobile */
+  .hero-right {
+    display: none;
   }
 }

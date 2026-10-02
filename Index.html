@@ -141,35 +141,32 @@
     
     <!-- STEP 1: WELCOME LANDING SCREEN -->
     <div id="landing-screen" class="hero-card">
-      <div class="hero-left">
-        <div class="hero-content">
-          <h1 class="hero-heading">
-            Your <span class="highlight-green">soul animal</span> is waiting to be discovered.
-          </h1>
-          
-          <p class="hero-subtext">
-            This test reveals some of the inner secrets<br>
-            you may not know about yourself.
-          </p>
+  
+  <!-- LEFT COLUMN: TEXT & BUTTON -->
+  <div class="hero-left">
+    <h1 class="hero-heading">
+      Your <span class="highlight-green">soul animal</span> is waiting to be discovered.
+    </h1>
+    
+    <p class="hero-subtext">
+      This test reveals some of the inner secrets<br>
+      you may not know about yourself.
+    </p>
 
-          <div class="gender-selection-container">
-            <p class="gender-prompt">Let's start with your gender:</p>
-            <div class="gender-buttons">
-              <button type="button" class="gender-btn btn-male" onclick="selectGender('male')">
-                <span class="gender-icon">♂</span> Male
-              </button>
-              <button type="button" class="gender-btn btn-female" onclick="selectGender('female')">
-                <span class="gender-icon">♀</span> Female
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <img src="Soul Animal.png" alt="Soul Animal Character" class="hero-image" />
-      </div>
+    <div class="hero-action-container">
+      <p class="cta-subtitle">Are you ready to:</p>
+      <button type="button" class="discover-btn" onclick="goToGuidelines()">
+        Discover Your Soul Animal
+      </button>
     </div>
+  </div>
+
+  <!-- RIGHT COLUMN: IMAGE -->
+  <div class="hero-right">
+    <img src="Soul Animal.png" alt="Soul Animal Character" class="hero-image" />
+  </div>
+
+</div>
 
    <!-- STEP 2: TEST GUIDELINES SCREEN -->
 <div id="guidelines-screen" style="display: none;">
@@ -186,7 +183,7 @@
     </li>
     <li class="guidance-item">
       <span class="tick-icon">✔️</span> 
-      <span class="guidance-text">Takes about 10 minutes to complete (50 questions).</span>
+      <span class="guidance-text">Takes about 10 minutes to complete.</span>
     </li>
   </ul>
 
