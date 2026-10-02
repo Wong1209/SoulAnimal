@@ -5,19 +5,19 @@
  */
 
 const questions = [
-  // Block 1
+  // Block 1 (Questions 1–10)
   { id: 1, text: "I prefer to decide for myself how things should be arranged." },
   { id: 2, text: "Compared with being alone, I prefer to interact with others." },
   { id: 3, text: "When I arrive at an unfamiliar place, I really want to explore the surroundings." },
-  { id: 4, text: "I easily absorb and mirror the emotional energy of the people around me." },
-  { id: 5, text: "Movies, music, or stories always stir up very deep emotions in me." },
+  { id: 4, text: "The emotions of people around me easily influence how I feel." },
+  { id: 5, text: "Movies, music, or stories sometimes stir up very deep emotions in me." },
   { id: 6, text: "When something happens, I will look for the reason behind it before accepting the result." },
   { id: 7, text: "When something needs to be handled, I usually take action as soon as possible." },
   { id: 8, text: "I like life to be regular and generally predictable." },
   { id: 9, text: "Even if others have different views, I want to live in my own way." },
   { id: 10, text: "I usually take the initiative to care for or protect others." },
 
-  // Block 2
+  // Block 2 (Questions 11–20)
   { id: 11, text: "When facing an important choice, I prefer to make the decision myself." },
   { id: 12, text: "In crowded settings, I usually naturally join in." },
   { id: 13, text: "Even if life is very stable, I still want to try new things." },
@@ -29,19 +29,19 @@ const questions = [
   { id: 19, text: "I use my personal style, clothing, or belongings as a way to clearly express my unique taste." },
   { id: 20, text: "When I see someone having difficulties, I usually want to help." },
 
-  // Block 3
+  // Block 3 (Questions 21–30)
   { id: 21, text: "When encountering difficulties, I prefer to troubleshoot and solve them on my own first, without any help from others." },
   { id: 22, text: "With people I don't know, I can usually speak up and interact easily." },
   { id: 23, text: "When facing something I've never tried before, I usually feel excited." },
-  { id: 24, text: "Subtle elements in my physical environment, like lighting, background noise, or textures can easily affect me." },
+  { id: 24, text: "Subtle elements in my physical environment, like lighting, background noise, or textures, can easily affect me." },
   { id: 25, text: "Deep emotional connections between people are very important to me." },
   { id: 26, text: "I really enjoy thinking about complex, abstract, or deep questions." },
   { id: 27, text: "If I really want something, I actively go after it." },
-  { id: 28, text: "Once I have decided to do something, I will stick to it without considering new opportunity." },
-  { id: 29, text: "I will not blend into the environment and willing to be different." },
+  { id: 28, text: "Once I make a decision, I tend to follow through rather than constantly changing my mind." },
+  { id: 29, text: "I don't feel the need to blend in with others." },
   { id: 30, text: "I am willing to take responsibility for caring for others." },
 
-  // Block 4
+  // Block 4 (Questions 31–40)
   { id: 31, text: "Even without others involved, I can organize my time well." },
   { id: 32, text: "For many things, I find experiencing them with others more interesting." },
   { id: 33, text: "I continuously seek out new hobbies, topics, or foods to gain new experiences." },
@@ -51,22 +51,60 @@ const questions = [
   { id: 37, text: "Even when facing roadblocks, I maintain a steady pace to press forward." },
   { id: 38, text: "I feel most comfortable when my day-to-day responsibilities follow a consistent structure." },
   { id: 39, text: "In discussions, I feel comfortable openly sharing my unique viewpoints." },
-  { id: 40, text: "I usually pay attention to the needs of others and am willing to provide support." }
+  { id: 40, text: "I usually pay attention to the needs of others and am willing to provide support." },
+
+  // Block 5 (Reverse Scored Items: Questions 41–50)
+  { id: 41, text: "I feel uneasy when I have to make an important decision without any guidance." },
+  { id: 42, text: "Spending a lot of time with people leaves me feeling drained." },
+  { id: 43, text: "I feel uncomfortable when things are unpredictable." },
+  { id: 44, text: "I often miss subtle social cues that others pick up on." },
+  { id: 45, text: "I prefer to keep my emotional life private and unexamined." },
+  { id: 46, text: "I prefer practical answers over exploring deeper meanings." },
+  { id: 47, text: "I often procrastinate when I need to start something." },
+  { id: 48, text: "I get bored easily with the same routine." },
+  { id: 49, text: "I often hide my true opinions to avoid standing out." },
+  { id: 50, text: "I find it hard to prioritize others' needs over my own." }
 ];
 
-// Scrambled Mapping for 10 Interleaved Dimensions
+// Scrambled Mapping for 10 Interleaved Dimensions (4 Direct + 1 Reverse each)
 const SCRAMBLED_DIMENSIONS = {
-  IND: [1, 11, 21, 31],
-  SOC: [2, 12, 22, 32],
-  EXP: [3, 13, 23, 33],
-  SEN: [4, 14, 24, 34],
-  EMO: [5, 15, 25, 35],
-  INS: [6, 16, 26, 36],
-  ACT: [7, 17, 27, 37],
-  STA: [8, 18, 28, 38],
-  SLF: [9, 19, 29, 39],
-  NUR: [10, 20, 30, 40]
+  IND: [1, 11, 21, 31, 41],
+  SOC: [2, 12, 22, 32, 42],
+  EXP: [3, 13, 23, 33, 43],
+  SEN: [4, 14, 24, 34, 44],
+  EMO: [5, 15, 25, 35, 45],
+  INS: [6, 16, 26, 36, 46],
+  ACT: [7, 17, 27, 37, 47],
+  STA: [8, 18, 28, 38, 48],
+  SLF: [9, 19, 29, 39, 49],
+  NUR: [10, 20, 30, 40, 50]
 };
+
+// Set of Questions that require reverse scoring calculation
+const REVERSE_SCORED_IDS = new Set([41, 42, 43, 44, 45, 46, 47, 48, 49, 50]);
+
+// Helper Function: Calculates effective score for any question ID
+function getEffectiveScore(questionId, userRating) {
+  // Converts 1 -> 5, 2 -> 4, 3 -> 3, 4 -> 2, 5 -> 1 for reverse items
+  if (REVERSE_SCORED_IDS.has(questionId)) {
+    return 6 - userRating;
+  }
+  return userRating;
+}
+
+// Function to calculate final dimension totals
+function calculateDimensionScores(userAnswers) {
+  const scores = {};
+
+  for (const [dim, questionIds] of Object.entries(SCRAMBLED_DIMENSIONS)) {
+    scores[dim] = questionIds.reduce((sum, qId) => {
+      const rawRating = userAnswers[qId] || 3; // default neutral if unselected
+      return sum + getEffectiveScore(qId, rawRating);
+    }, 0);
+  }
+
+  return scores;
+}
 
 // Animals Core Matrix (Updated Dimension Weights)
 const ANIMALS = [
@@ -87,7 +125,7 @@ const ANIMALS = [
 let selectedGender = "";
 let currentPage = 0;
 const pageSize = 5; 
-const totalPages = Math.ceil(questions.length / pageSize); // 8 Pages
+const totalPages = Math.ceil(questions.length / pageSize); // 10 Pages
 const userAnswers = {};
 
 function selectGender(gender) {

@@ -23,55 +23,72 @@ button,
   touch-action: manipulation;
 }
 
-/* Base Accessibility Focus Indicator */
-button:focus-visible,
-.gender-btn:focus-visible,
-.scale-btn:focus-visible {
-  outline: 2px solid #2e7d32;
-  outline-offset: 2px;
-}
+.container,
+.screen-container {
+  max-width: 1200px !important;
+  width: 95% !important;
+  margin: 0 auto;
+  }
 
 /* ==========================================================================
    STEP 1: MAIN PAGE STYLES
    ========================================================================== */
 
-/* Main Page Heading */
-.main-heading {
-  font-size: 2.5rem; /* Increased size for the full heading sentence */
-  font-weight: 700;   /* Keeps the sentence bold and emphasized */
-  line-height: 1.3;
-  margin-bottom: 1.7rem;
+
+.hero-card {
+  background-color: #fdf3e7;
+  border-radius: 24px;
+  padding: 6rem 4rem !important; /* Increased top & bottom padding */
+  min-height: 480px; /* Gives the card a tall, premium feel */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 2rem auto !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 850px !important;
+}
+
+/* Typography */
+.hero-heading {
+  font-size: 3.2rem; /* Larger title size */
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.15;
+  margin-bottom: 1.75rem; /* More space below heading */
+  letter-spacing: -0.02em;
 }
 
 .highlight-green {
-  color: #2e7d32;
-  font-weight: inherit;
-  font-size: inherit;
+  color: #0d9488; /* Emerald green highlight */
 }
 
-.intro-body p {
-  margin-bottom: 1.25rem;
-  line-height: 1.6;
-  font-size: 1.1rem;
-  color: #333333;
+.hero-subtext {
+  font-size: 1.25rem; /* Slightly larger subtext */
+  color: #4b5563;
+  margin-bottom: 3rem; /* Generous space before gender buttons */
+  line-height: 1.5;
 }
 
-/* Gender Selection Buttons */
-.gender-selection-block {
-  margin-top: 2rem;
-  text-align: center;
-}
-
+/* Gender Selection Block */
 .gender-prompt {
-  font-weight: 600;
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.85rem;
 }
 
 .gender-buttons {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .gender-btn {
@@ -79,27 +96,39 @@ button:focus-visible,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 2rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #333333;
+  padding: 0.85rem 2.25rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
   cursor: pointer;
-  transition: all 0.25s ease-in-out;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.gender-btn.btn-male:hover {
-  background-color: #2196f3;
-  border-color: #1976d2;
+.gender-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-male {
+  background-color: #059669; /* Green Male Button */
   color: #ffffff;
 }
 
-.gender-btn.btn-female:hover {
-  background-color: #e91e63;
-  border-color: #c2185b;
+.btn-female {
+  background-color: #d946ef; /* Pink Female Button */
   color: #ffffff;
+}
+
+/* Mobile Responsive Adjustment */
+@media (max-width: 768px) {
+  .hero-card {
+    padding: 2.5rem 1.5rem;
+    margin: 1rem;
+  }
+
+  .hero-heading {
+    font-size: 1.9rem;
+  }
 }
 
 /* ==========================================================================

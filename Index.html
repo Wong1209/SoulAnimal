@@ -42,6 +42,13 @@
       max-width: 680px;
       padding: 40px;
       transition: all 0.3s ease;
+      /* Allow container to expand when on landing screen */
+  .container:has(#landing-screen) {
+    max-width: 1100px;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
     }
 
     /* Step 1: Landing Screen */
@@ -350,33 +357,26 @@
   <div class="container">
     <!-- STEP 1: WELCOME LANDING SCREEN -->
   <!-- Main Page / Landing Screen -->
-<div id="landing-screen" class="screen-container">
-  <h1 class="main-heading">
-    Your <span class="highlight-green">soul animal</span> is waiting to be discovered.
-  </h1>
+<div id="landing-screen" class="hero-card">
+  <div class="hero-content">
+    <h1 class="hero-heading">
+      Your <span class="highlight-green">soul animal</span> is waiting to be discovered.
+    </h1>
 
-  <div class="intro-body">
-    <p>
-      We all have an animal that reflects something deeper within us—our instincts, strengths, emotions, and the way we move through the world.
+    <p class="hero-subtext">
+      With this test, you will discover the animal that reflects your personality.
     </p>
-    <p>
-      You might think you know yourself—but your answers may reveal something completely different.
-    </p>
-    <p>
-      Are you ready to discover yours?<br>
-      Take the test and see which animal truly resonates with your soul.
-    </p>
-  </div>
 
-  <div class="gender-selection-block">
-    <p class="gender-prompt">Your gender:</p>
-    <div class="gender-buttons">
-      <button type="button" class="gender-btn btn-male" onclick="selectGender('Male')">
-        <span class="gender-icon">♂️</span> Male
-      </button>
-      <button type="button" class="gender-btn btn-female" onclick="selectGender('Female')">
-        <span class="gender-icon">♀️</span> Female
-      </button>
+    <div class="gender-selection-container">
+      <p class="gender-prompt">Start by selecting your gender</p>
+      <div class="gender-buttons">
+        <button type="button" class="gender-btn btn-male" onclick="selectGender('male')">
+          <span class="gender-icon">♂</span> Male
+        </button>
+        <button type="button" class="gender-btn btn-female" onclick="selectGender('female')">
+          <span class="gender-icon">♀</span> Female
+        </button>
+      </div>
     </div>
   </div>
 </div>
