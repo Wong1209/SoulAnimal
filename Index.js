@@ -1,7 +1,7 @@
 /**
  * Soul Animal Algorithm v1.2 & Assessment Controller
- * Configured with 10 Interleaved Dimensions & 40 Questions
- * NUR Questions placed at #10, #20, #30, #40
+ * Configured with 10 Interleaved Dimensions & 50 Questions
+ * NUR Questions placed at #10, #20, #30, #40, #50
  */
 
 const questions = [
@@ -66,7 +66,7 @@ const questions = [
   { id: 50, text: "I find it hard to prioritize others' needs over my own." }
 ];
 
-// Scrambled Mapping for 10 Interleaved Dimensions (4 Direct + 1 Reverse each)
+// Scrambled Mapping for 10 Interleaved Dimensions
 const SCRAMBLED_DIMENSIONS = {
   IND: [1, 11, 21, 31, 41],
   SOC: [2, 12, 22, 32, 42],
@@ -85,25 +85,11 @@ const REVERSE_SCORED_IDS = new Set([41, 42, 43, 44, 45, 46, 47, 48, 49, 50]);
 
 // Helper Function: Calculates effective score for any question ID
 function getEffectiveScore(questionId, userRating) {
-  // Converts 1 -> 5, 2 -> 4, 3 -> 3, 4 -> 2, 5 -> 1 for reverse items
+
   if (REVERSE_SCORED_IDS.has(questionId)) {
     return 6 - userRating;
   }
   return userRating;
-}
-
-// Function to calculate final dimension totals
-function calculateDimensionScores(userAnswers) {
-  const scores = {};
-
-  for (const [dim, questionIds] of Object.entries(SCRAMBLED_DIMENSIONS)) {
-    scores[dim] = questionIds.reduce((sum, qId) => {
-      const rawRating = userAnswers[qId] || 3; // default neutral if unselected
-      return sum + getEffectiveScore(qId, rawRating);
-    }, 0);
-  }
-
-  return scores;
 }
 
 // Animals Core Matrix (Updated Dimension Weights)
@@ -124,26 +110,23 @@ const ANIMALS = [
 
 let selectedGender = "";
 let currentPage = 0;
-const pageSize = 5; 
+const pageSize = 5;
 const totalPages = Math.ceil(questions.length / pageSize); // 10 Pages
 const userAnswers = {};
 
 function selectGender(gender) {
   selectedGender = gender;
-  
-  // 1. Force hide Step 1 (overriding any CSS !important rule)
+ 
   const landing = document.getElementById("landing-screen");
   if (landing) {
     landing.style.setProperty("display", "none", "important");
   }
 
-  // 2. Force show Step 2
   const guidelines = document.getElementById("guidelines-screen");
   if (guidelines) {
     guidelines.style.setProperty("display", "block", "important");
   }
 }
-
 
 function startAssessment() {
   document.getElementById("guidelines-screen").style.display = "none";
@@ -162,40 +145,40 @@ function renderPage(shouldScroll = true) {
 
   // Update Progress Header
   document.getElementById("page-indicator").innerText = `Page ${currentPage + 1} of ${totalPages}`;
-  
+ 
   const answeredCount = Object.keys(userAnswers).length;
   const percent = Math.round((answeredCount / questions.length) * 100);
   document.getElementById("progress-percent").innerText = `${percent}% Completed`;
   document.getElementById("progress-fill").style.width = `${percent}%`;
 
- // Render 5 Questions for current page
-pageQuestions.forEach((q) => {
-  const qCard = document.createElement("div");
-  qCard.className = "question-item";
-  qCard.id = `q-card-${q.id}`;
+  // Render Questions for current page
+  pageQuestions.forEach((q) => {
+    const qCard = document.createElement("div");
+    qCard.className = "question-item";
+    qCard.id = `q-card-${q.id}`;
 
-  const selectedScore = userAnswers[q.id];
+    const selectedScore = userAnswers[q.id];
 
-  qCard.innerHTML = `
-    <div class="question-header">Question ${q.id} of ${questions.length}</div>
-    <div class="single-statement">${q.text}</div>
-    <div class="scale-container">
-      ${[1, 2, 3, 4, 5].map(score => `
-        <button 
-          type="button" 
-          class="scale-btn ${selectedScore === score ? 'selected' : ''}" 
-          onclick="selectOption(${q.id},${score})">
-          ${score}
-        </button>
-      `).join('')}
-    </div>
-  `;
-  container.appendChild(qCard);
-});
+    qCard.innerHTML = `
+      <div class="question-header">Question ${q.id} of ${questions.length}</div>
+      <div class="single-statement">${q.text}</div>
+      <div class="scale-container">
+        ${[1, 2, 3, 4, 5].map(score => `
+          <button
+            type="button"
+            class="scale-btn ${selectedScore === score ? 'selected' : ''}"
+            onclick="selectOption(${q.id},${score})">
+            ${score}
+          </button>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(qCard);
+  });
 
   // Controls Navigation State
   document.getElementById("prev-btn").disabled = currentPage === 0;
-  
+ 
   const nextBtn = document.getElementById("next-btn");
   if (currentPage === totalPages - 1) {
     nextBtn.innerText = "Submit & View Result";
@@ -211,7 +194,6 @@ pageQuestions.forEach((q) => {
 function selectOption(qId, score) {
   userAnswers[qId] = score;
 
-  // In-place selection highlight without jumping or re-scrolling
   const qCard = document.getElementById(`q-card-${qId}`);
   if (qCard) {
     const buttons = qCard.querySelectorAll(".scale-btn");
@@ -269,20 +251,27 @@ function finishQuiz() {
   document.getElementById("main-animal-title").innerText = `Your Soul Animal is the ${result.main}`;
   document.getElementById("secondary-text").innerText = `Secondary archetypes: ${result.secondary} and ${result.third}`;
   document.getElementById("recommended-item").innerText = `${result.recommendedProduct} Pendant`;
-  document.getElementById("whatsapp-link").href = `https://wa.me/?text=${encodeURIComponent('I took the assessment and my Soul Animal is the ' + result.main + '! Recommended product: ' + result.recommendedProduct + ' Pendant')}`;
+  
+  // Clean WhatsApp sharing string
+  const shareText = `I took the assessment and my Soul Animal is the ${result.main}! Recommended product: ${result.recommendedProduct} Pendant`;
+  document.getElementById("whatsapp-link").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Deterministic 10-Dimension Engine
+// Deterministic 10-Dimension Engine (Corrected Reverse Scoring Integration)
 function calculateSoulAnimal(answers) {
   const D = {};
+
   for (const [dim, qIndices] of Object.entries(SCRAMBLED_DIMENSIONS)) {
-    const sum = qIndices.reduce((acc, q) => acc + answers[q], 0);
+    const sum = qIndices.reduce((acc, qId) => {
+      const rawRating = answers[qId] || 3;
+      return acc + getEffectiveScore(qId, rawRating);
+    }, 0);
     D[dim] = sum / qIndices.length;
   }
 
-  // Mean profile baseline (10 dimensions)
+  // Mean profile baseline across all 10 dimensions
   const M = Object.values(D).reduce((acc, v) => acc + v, 0) / 10.0;
 
   const x = {};
