@@ -6,16 +6,16 @@
 
 const questions = [
   // Block 1 (Questions 1–10)
-  { id: 1, text: "I prefer to decide for myself how things should be arranged." },
+  { id: 1, text: "I like to do things my own way." },
   { id: 2, text: "Compared with being alone, I prefer to interact with others." },
-  { id: 3, text: "When I arrive at an unfamiliar place, I really want to explore the surroundings." },
-  { id: 4, text: "The emotions of people around me easily influence how I feel." },
-  { id: 5, text: "Movies, music, or stories sometimes stir up very deep emotions in me." },
+  { id: 3, text: "When I go somewhere new, I like to explore around." },
+  { id: 4, text: "The emotions of people around easily influence me." },
+  { id: 5, text: "Movies, music, or stories can make me feel strong emotions." },
   { id: 6, text: "When something happens, I will look for the reason behind it before accepting the result." },
   { id: 7, text: "When something needs to be handled, I usually take action as soon as possible." },
   { id: 8, text: "I like life to be regular and generally predictable." },
-  { id: 9, text: "Even if others have different views, I want to live in my own way." },
-  { id: 10, text: "I usually take the initiative to care for or protect others." },
+  { id: 9, text: "I like to show others who I really am." },
+  { id: 10, text: "I often notice when others are struggling and need support." },
 
   // Block 2 (Questions 11–20)
   { id: 11, text: "When facing an important choice, I prefer to make the decision myself." },
@@ -26,11 +26,11 @@ const questions = [
   { id: 16, text: "I often notice small details that others easily overlook." },
   { id: 17, text: "When I encounter a problem, I actively look for ways to solve it." },
   { id: 18, text: "Compared with freshness and excitement, I value long-term stability more." },
-  { id: 19, text: "I use my personal style, clothing, or belongings as a way to clearly express my unique taste." },
-  { id: 20, text: "When I see someone having difficulties, I usually want to help." },
+  { id: 19, text: "I use my style and belongings to show my personality." },
+  { id: 20, text: "I naturally step forward when someone needs help or protection." },
 
   // Block 3 (Questions 21–30)
-  { id: 21, text: "When encountering difficulties, I prefer to troubleshoot and solve them on my own first, without any help from others." },
+  { id: 21, text: "I can plan my time well on my own." },
   { id: 22, text: "With people I don't know, I can usually speak up and interact easily." },
   { id: 23, text: "When facing something I've never tried before, I usually feel excited." },
   { id: 24, text: "Subtle elements in my physical environment, like lighting, background noise, or textures, can easily affect me." },
@@ -39,19 +39,19 @@ const questions = [
   { id: 27, text: "If I really want something, I actively go after it." },
   { id: 28, text: "Once I make a decision, I tend to follow through rather than constantly changing my mind." },
   { id: 29, text: "I don't feel the need to blend in with others." },
-  { id: 30, text: "I am willing to take responsibility for caring for others." },
+  { id: 30, text: "I am willing to take care of others." },
 
   // Block 4 (Reverse Scored Items: Questions 31–40)
   { id: 31, text: "I feel uneasy when I have to make an important decision without any guidance." },
   { id: 32, text: "Spending a lot of time with people leaves me feeling drained." },
   { id: 33, text: "I feel uncomfortable when things are unpredictable." },
-  { id: 34, text: "I often miss subtle social cues that others pick up on." },
-  { id: 35, text: "I prefer to keep my emotional life private and unexamined." },
-  { id: 36, text: "I prefer practical answers over exploring deeper meanings." },
+  { id: 34, text: "I sometimes have trouble noticing what others are trying to show or say." },
+  { id: 35, text: "I don't usually spend much time thinking about my feelings." },
+  { id: 36, text: "I don't care why things work; I only care about the result." },
   { id: 37, text: "I often procrastinate when I need to start something." },
   { id: 38, text: "I get bored easily with the same routine." },
   { id: 39, text: "I often hide my true opinions to avoid standing out." },
-  { id: 40, text: "I find it hard to prioritize others' needs over my own." }
+  { id: 40, text: "I usually focus on my own needs first." }
 ];
 
 // Scrambled Mapping for 10 Interleaved Dimensions (4 items per dimension)
@@ -86,7 +86,7 @@ const ANIMALS = [
   { name: "Fox",      core: [["INS", 1.2], ["EXP", 1.0], ["IND", 0.8]] },
   { name: "Lion",     core: [["ACT", 1.2], ["SLF", 1.0], ["SOC", 0.8]] },
   { name: "Deer",     core: [["SEN", 1.2], ["EMO", 1.0], ["NUR", 0.8]] },
-  { name: "Elephant", core: [["STA", 1.2], ["NUR", 1.0], ["SEN", 0.8]] },
+  { name: "Elephant", core: [["STA", 1.2], ["SEN", 1.0], ["NUR", 0.8]] },
   { name: "Owl",      core: [["INS", 1.2], ["IND", 1.0], ["STA", 0.8]] },
   { name: "Panda",    core: [["STA", 1.2], ["NUR", 1.0], ["SOC", 0.8]] },
   { name: "Horse",    core: [["IND", 1.2], ["EXP", 1.0], ["ACT", 0.8]] },
@@ -228,24 +228,270 @@ function prevPage() {
   }
 }
 
+// ... [Your existing questions array and SCRAMBLED_DIMENSIONS up here] ...
+
+// ==========================================================================
+// 1. SOUL ANIMAL DESCRIPTIONS DATABASE
+// ==========================================================================
+const SOUL_ANIMAL_DESCRIPTIONS = {
+  Dolphin: {
+    tagline: "The Social Connector",
+    paragraphs: [
+      "You naturally bring people together. You enjoy conversation, shared experiences, and the feeling of being connected to the people around you. You are often at your best when you can laugh, communicate, and make others feel comfortable.",
+      "You have a warm and caring side that makes people feel seen and welcomed. You don't just want to be around people—you want to create genuine connections with them.",
+      "You tend to bring positive energy into a room, and your openness can make it easier for others to open up too."
+    ],
+    strength: "You make people feel connected.",
+    challenge: "You may sometimes give too much of yourself to maintain harmony or seek connection.",
+    atYourBest: "At your best, you remind people that life becomes more meaningful when it is shared."
+  },
+  Whale: {
+    tagline: "The Deep Soul",
+    paragraphs: [
+      "You experience life deeply. Beneath your calm exterior is a rich inner world filled with thoughts, emotions, memories, and meanings that others may not always see.",
+      "You tend to reflect on experiences long after they happen. You don't simply ask, 'What happened?' You naturally wonder, 'Why did it affect me this way?'",
+      "You value meaningful connections over superficial ones and may take your time before truly opening yourself to someone."
+    ],
+    strength: "You see beneath the surface.",
+    challenge: "You may become lost in your own thoughts and emotions.",
+    atYourBest: "At your best, you turn your depth into wisdom."
+  },
+  Fox: {
+    tagline: "The Curious Strategist",
+    paragraphs: [
+      "You are naturally curious. You like discovering how things work, exploring possibilities, and finding your own way through unfamiliar situations.",
+      "Your mind tends to look for patterns, connections, and opportunities that others might overlook. You don't always follow the obvious path—you enjoy finding a smarter, more interesting one.",
+      "You are adaptable and independent, with a strong desire to understand the world around you. Once something captures your curiosity, you can become surprisingly focused on figuring it out."
+    ],
+    strength: "You find possibilities others miss.",
+    challenge: "You may overthink, explore too many options, or struggle to settle on one path.",
+    atYourBest: "At your best, you turn curiosity into cleverness."
+  },
+  Lion: {
+    tagline: "The Bold Leader",
+    paragraphs: [
+      "You are someone who prefers to move rather than wait. When you believe something is worth doing, you are willing to step forward and make it happen.",
+      "You naturally express yourself with confidence and energy. You may enjoy taking initiative, speaking your mind, and motivating the people around you.",
+      "You don't necessarily need to be the loudest person in the room—but you have a strong presence when you choose to step up."
+    ],
+    strength: "You turn intention into action.",
+    challenge: "Your drive can sometimes make patience difficult.",
+    atYourBest: "At your best, you give others the courage to move forward."
+  },
+  Deer: {
+    tagline: "The Sensitive Heart",
+    paragraphs: [
+      "You notice things that others may overlook—the change in someone's tone, the atmosphere in a room, or the emotion behind a few simple words.",
+      "You are naturally receptive to the world around you, and experiences can affect you deeply. This sensitivity isn't weakness; it allows you to understand emotions, appreciate subtle beauty, and respond thoughtfully to others.",
+      "You may have a gentle nature and prefer sincerity over unnecessary conflict. When you care about someone, you often care deeply."
+    ],
+    strength: "You notice what others feel but don't always say.",
+    challenge: "You may absorb too much of the emotional atmosphere around you.",
+    atYourBest: "At your best, your sensitivity becomes empathy."
+  },
+  Elephant: {
+    tagline: "The Steady Caregiver",
+    paragraphs: [
+      "You tend to appreciate things that feel dependable and lasting. Once you commit yourself to someone or something, you don't give up easily. Your calm and grounded nature can make you a reassuring presence when things become uncertain.",
+      "You value stability, loyalty, and taking care of the people who matter to you. You may not always express your care dramatically, but you show it through consistency—being there, remembering, helping, and keeping your word.",
+      "You are someone people can lean on."
+    ],
+    strength: "You create a sense of security for others.",
+    challenge: "You may put other people's needs ahead of your own.",
+    atYourBest: "At your best, you are the person others know they can count on."
+  },
+  Owl: {
+    tagline: "The Independent Thinker",
+    paragraphs: [
+      "You don't automatically accept something simply because everyone else believes it. You prefer to observe, understand, and form your own conclusions.",
+      "You are comfortable thinking for yourself.",
+      "You often enjoy quiet moments where you can think without interruption. Your independence gives you the freedom to explore ideas from your own perspective, while your insight helps you notice patterns beneath the obvious."
+    ],
+    strength: "You trust your own perspective.",
+    challenge: "You may become too detached or spend too much time inside your own head.",
+    atYourBest: "At your best, you see clearly when others are distracted by the noise."
+  },
+  Panda: {
+    tagline: "The Gentle Companion",
+    paragraphs: [
+      "You appreciate life's simple comforts: good company, familiar places, genuine conversations, and moments where you can simply be yourself.",
+      "You have a naturally warm and approachable personality. You don't need constant excitement to enjoy life—you understand the value of feeling comfortable, safe, and connected.",
+      "People may find you easy to be around because you bring a sense of calm rather than unnecessary pressure. You care about maintaining peaceful relationships and creating an environment where everyone can feel at ease."
+    ],
+    strength: "You make life feel a little more comfortable.",
+    challenge: "You may sometimes choose comfort when growth requires stepping outside it.",
+    atYourBest: "At your best, you show that a meaningful life doesn't have to be complicated."
+  },
+  Horse: {
+    tagline: "The Free Spirit",
+    paragraphs: [
+      "You are naturally drawn toward new experiences and challenges, especially when they give you a sense of movement and possibility.",
+      "You value freedom.",
+      "You would rather learn by doing than spend forever planning.You want room to explore, make your own choices, and experience life on your own terms. Too many rules, routines, or restrictions can make you feel like you're losing a part of yourself."
+    ],
+    strength: "You have the courage to follow your own path.",
+    challenge: "Too much freedom without direction can leave you scattered.",
+    atYourBest: "At your best, you turn freedom into adventure."
+  },
+  Penguin: {
+    tagline: "The Loyal Heart",
+    paragraphs: [
+      "You may not give your trust to everyone but when you do, you mean it.",
+      "You value emotional connection, loyalty, and relationships that feel genuine and lasting. You are often more comfortable with a small circle of people you truly trust than a large network of superficial connections.",
+      "You remember meaningful moments, and the people you care about tend to stay in your heart for a long time. You also appreciate stability and want relationships where you can feel secure enough to be completely yourself."
+    ],
+    strength: "Your loyalty runs deep.",
+    challenge: "You may hold onto people, memories, or emotions longer than you should.",
+    atYourBest: "At your best, you show people what it means to truly stay."
+  },
+  Duck: {
+    tagline: "The Playful Expressive",
+    paragraphs: [
+      "You bring personality wherever you go.",
+      "You enjoy expressing yourself, making people laugh, sharing experiences, and keeping things interesting. You may have a playful side that comes naturally, and you aren't afraid to let people see your personality.",
+      "You enjoy variety and can become energized by new people, ideas, places, and experiences. Routine can be useful—but too much of it can make life feel predictable. Your expressiveness can make you memorable."
+    ],
+    strength: "You bring energy and personality into everyday moments.",
+    challenge: "You may become restless when life feels too predictable.",
+    atYourBest: "At your best, you remind people that life is meant to be experienced."
+  },
+  Wolf: {
+    tagline: "The Intuitive Individualist",
+    paragraphs: [
+      "You walk your own path, but that doesn't mean you don't care deeply.",
+      "You value independence and need space to think, feel, and make your own decisions. At the same time, you have a strong emotional world and can form deep connections with the people you genuinely trust.",
+      "You may appear reserved at first, but there is often much more beneath the surface than people realize. You are drawn to authenticity and would rather have a few meaningful relationships than constantly surround yourself with people who don't truly understand you."
+    ],
+    strength: "You combine independence with emotional depth.",
+    challenge: "You may isolate yourself when you feel misunderstood.",
+    atYourBest: "At your best, you know how to stand alone without losing your connection to others."
+  }
+};
+
+// ==========================================================================
+// 2. UPDATED FINISH QUIZ FUNCTION (WITH 4-SECOND BUFFER)
+// ==========================================================================
 function finishQuiz() {
   document.getElementById("progress-header").style.display = "none";
   document.getElementById("quiz-screen").style.display = "none";
-  document.getElementById("results-screen").style.display = "block";
 
+  const loadingScreen = document.getElementById("loading-screen");
+  const bufferFill = document.getElementById("buffer-progress-fill");
+  const bufferText = document.getElementById("buffer-percent-text");
+
+  loadingScreen.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  bufferFill.style.width = "0%";
+  bufferText.innerText = "0%";
+
+  // Calculate scores
   const result = calculateSoulAnimal(userAnswers);
 
+  // 4-Second Buffing Timer
+  const totalDuration = 4000;
+  const updateInterval = 30;
+  let elapsedTime = 0;
+
+  const timer = setInterval(() => {
+    elapsedTime += updateInterval;
+    const progressPercent = Math.min(Math.round((elapsedTime / totalDuration) * 100), 100);
+
+    bufferFill.style.width = `${progressPercent}%`;
+    bufferText.innerText = `${progressPercent}%`;
+
+    if (elapsedTime >= totalDuration) {
+      clearInterval(timer);
+
+      // Hide loading screen & display step 4 results
+      loadingScreen.style.display = "none";
+      document.getElementById("results-screen").style.display = "block";
+
+      // Populate full soul animal descriptions
+      renderResultsScreen(result);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, updateInterval);
+}
+
+// ==========================================================================
+// 3. RESULTS RENDERING HELPER FUNCTION
+// ==========================================================================
+function renderResultsScreen(result) {
+  // 1. Badge Type
   document.getElementById("result-type-badge").innerText = result.resultType;
-  document.getElementById("main-animal-title").innerText = `Your Soul Animal is the ${result.main}`;
-  document.getElementById("secondary-text").innerText = `Secondary archetypes: ${result.secondary} and ${result.third}`;
+
+  // 2. Render Dominant Main Animal (~80% Focus)
+  const mainData = SOUL_ANIMAL_DESCRIPTIONS[result.main];
+  const mainCardContainer = document.getElementById("main-animal-card");
+
+  mainCardContainer.innerHTML = `
+    <div class="main-card-header">
+      <div class="main-card-subtitle">Primary Soul Animal</div>
+      <h2 class="main-card-title">You are the ${result.main}</h2>
+      <div class="main-card-tagline">${mainData.tagline}</div>
+    </div>
+    <div class="main-card-body">
+      ${mainData.paragraphs.map(p => `<p>${p}</p>`).join("")}
+      
+      <div class="strength-challenge-grid">
+        <div class="highlight-box strength-box">
+          <span class="highlight-title">Your Strength</span>
+          ${mainData.strength}
+        </div>
+        <div class="highlight-box challenge-box">
+          <span class="highlight-title">Your Challenge</span>
+          ${mainData.challenge}
+        </div>
+      </div>
+
+      <p class="at-your-best">${mainData.atYourBest}</p>
+    </div>
+  `;
+
+  // 3. Render Secondary Animal
+  const secData = SOUL_ANIMAL_DESCRIPTIONS[result.secondary];
+  document.getElementById("secondary-animal-card").innerHTML = `
+    <div class="secondary-card-subtitle">Secondary Soul Animal</div>
+    <div class="secondary-card-title">${result.secondary}</div>
+    <div class="secondary-card-tagline">${secData.tagline}</div>
+    <div class="secondary-card-body">
+      <p>${secData.paragraphs[0]}</p>
+      <div class="secondary-mini-highlight strength-box">
+        <strong>Strength:</strong> ${secData.strength}
+      </div>
+      <div class="secondary-mini-highlight challenge-box">
+        <strong>Challenge:</strong> ${secData.challenge}
+      </div>
+    </div>
+  `;
+
+  // 4. Render Third Animal
+  const thirdData = SOUL_ANIMAL_DESCRIPTIONS[result.third];
+  document.getElementById("third-animal-card").innerHTML = `
+    <div class="secondary-card-subtitle">Third Archetype</div>
+    <div class="secondary-card-title">${result.third}</div>
+    <div class="secondary-card-tagline">${thirdData.tagline}</div>
+    <div class="secondary-card-body">
+      <p>${thirdData.paragraphs[0]}</p>
+      <div class="secondary-mini-highlight strength-box">
+        <strong>Strength:</strong> ${thirdData.strength}
+      </div>
+      <div class="secondary-mini-highlight challenge-box">
+        <strong>Challenge:</strong> ${thirdData.challenge}
+      </div>
+    </div>
+  `;
+
+  // 5. Product Recommendation & WhatsApp Link
   document.getElementById("recommended-item").innerText = `${result.recommendedProduct} Pendant`;
   
-  // Clean WhatsApp sharing string
-  const shareText = `I took the assessment and my Soul Animal is the ${result.main}! Recommended product: ${result.recommendedProduct} Pendant`;
+  const shareText = `I completed the assessment and my Soul Animal is the ${result.main} (${mainData.tagline})!`;
   document.getElementById("whatsapp-link").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// ... [Your existing calculateSoulAnimal function below] ...
 
 // Deterministic 10-Dimension Engine (Corrected Reverse Scoring Integration)
 function calculateSoulAnimal(answers) {

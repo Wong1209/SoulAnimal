@@ -154,7 +154,7 @@
     </p>
 
     <div class="hero-action-container">
-      <p class="cta-subtitle">Are you ready to:</p>
+      <p class="cta-subtitle">If you are ready, press here:</p>
       <button type="button" class="discover-btn" onclick="goToGuidelines()">
         Discover Your Soul Animal
       </button>
@@ -245,20 +245,65 @@
 
     </div>
 
-    <!-- STEP 4: RESULTS SCREEN -->
-    <div id="results-screen" class="results-screen">
-      <span id="result-type-badge" class="badge-tag"></span>
-      <h2 id="main-animal-title" style="font-size: 32px; font-weight: 800; margin-bottom: 8px;"></h2>
-      <p id="secondary-text" style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;"></p>
-
-      <div class="product-card">
-        <p style="text-transform: uppercase; font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 1px; margin-bottom: 8px;">
-          Recommended Matching Product
-        </p>
-        <h3 id="recommended-item" style="font-size: 24px; font-weight: 800; color: var(--text);"></h3>
-        <a href="#" id="whatsapp-link" class="cta-btn" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a>
+<!-- STEP 3.5: LOADING / BUFFING SCREEN -->
+    <div id="loading-screen" class="loading-screen" style="display: none;">
+      <div class="spinner-container">
+        <div class="loading-spinner"></div>
       </div>
+      <h2 class="loading-title">Analyzing Your Personality Profile...</h2>
+      <p class="loading-subtitle">Calculating dimension weights and matching your soul animal archetype.</p>
+      
+      <div class="buffer-progress-bar-bg">
+        <div class="buffer-progress-bar-fill" id="buffer-progress-fill"></div>
+      </div>
+      <span id="buffer-percent-text" class="buffer-percent-text">0%</span>
     </div>
+
+  
+
+<!-- STEP 4: RESULTS SCREEN -->
+<div id="results-screen" class="results-screen" style="display: none;">
+  <!-- Header Badge & Title -->
+  <div class="results-header-container">
+    <span id="result-type-badge" class="badge-tag"></span>
+    <h1 class="results-main-heading">Your Soul Animal Profile</h1>
+    <p class="results-lead-text">Here’s what your responses reveal:</p>
+  </div>
+
+  <!-- MAIN SOUL ANIMAL (Dominant ~80% Content Card) -->
+  <div id="main-animal-card" class="animal-card main-card">
+    <!-- Rendered dynamically by index.js -->
+  </div>
+
+  <!-- SECONDARY & THIRD SOUL ANIMALS -->
+  <div class="secondary-section-title">
+    <h2>Secondary Archetypes</h2>
+    <p>Your personality is also strongly influenced by these secondary energies:</p>
+  </div>
+
+  <div class="secondary-animals-grid">
+    <div id="secondary-animal-card" class="animal-card secondary-card">
+      <!-- Rendered dynamically by index.js -->
+    </div>
+    <div id="third-animal-card" class="animal-card secondary-card">
+      <!-- Rendered dynamically by index.js -->
+    </div>
+  </div>
+
+  <!-- PRODUCT RECOMMENDATION CARD -->
+  <div class="product-card">
+    <div class="product-badge">Recommended Match</div>
+    <h3>Soul Animal Jewelry Collection</h3>
+    <p>Carry your primary archetype energy with you every day.</p>
+    <div class="product-highlight">
+      <span class="product-icon">✨</span>
+      <span id="recommended-item" class="product-name">Pendant</span>
+    </div>
+    <a id="whatsapp-link" href="#" target="_blank" class="cta-btn whatsapp-btn">
+      Share My Result on WhatsApp
+    </a>
+  </div>
+</div>
 
   </div>
 
