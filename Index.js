@@ -1,50 +1,41 @@
 /**
- * Soul Animal Algorithm v1.2 & Assessment Controller
- * Configured with 10 Interleaved Dimensions & 50 Questions
- * NUR Questions placed at #10, #20, #30, #40, #50
+ * Soul Animal Controller Engine
  */
 
 const questions = [
-  // Block 1 (Questions 1–10)
-  { id: 1, text: "I like to do things my own way." },
+  { id: 1, text: "I prefer to figure things out on my own before asking for help." },
   { id: 2, text: "Compared with being alone, I prefer to interact with others." },
   { id: 3, text: "When I go somewhere new, I like to explore around." },
-  { id: 4, text: "The emotions of people around easily influence me." },
-  { id: 5, text: "Movies, music, or stories can make me feel strong emotions." },
+  { id: 4, text: "The emotions of people around me can easily affect my mood." },
+  { id: 5, text: "Emotional moments in movies, music, or stories can stay with me for a long time." },
   { id: 6, text: "When something happens, I will look for the reason behind it before accepting the result." },
-  { id: 7, text: "When something needs to be handled, I usually take action as soon as possible." },
+  { id: 7, text: "I naturally want to get things done as soon as possible." },
   { id: 8, text: "I like life to be regular and generally predictable." },
-  { id: 9, text: "I like to show others who I really am." },
+  { id: 9, text: "I enjoy expressing what makes me different from others." },
   { id: 10, text: "I often notice when others are struggling and need support." },
-
-  // Block 2 (Questions 11–20)
   { id: 11, text: "When facing an important choice, I prefer to make the decision myself." },
   { id: 12, text: "In crowded settings, I usually naturally join in." },
   { id: 13, text: "Even if life is very stable, I still want to try new things." },
   { id: 14, text: "I usually notice changes in the emotions of people around me very quickly." },
-  { id: 15, text: "I tend to remember experiences based on how they made me feel." },
+  { id: 15, text: "Even after an experience is over, I sometimes continue to think about how it made me feel." },
   { id: 16, text: "I often notice small details that others easily overlook." },
-  { id: 17, text: "When I encounter a problem, I actively look for ways to solve it." },
-  { id: 18, text: "Compared with freshness and excitement, I value long-term stability more." },
-  { id: 19, text: "I use my style and belongings to show my personality." },
+  { id: 17, text: "When I get stuck on a problem, I usually try something different rather than wait." },
+  { id: 18, text: "I value stability more than excitement or new experiences." },
+  { id: 19, text: "I feel uncomfortable when I cannot express what I really think." },
   { id: 20, text: "I naturally step forward when someone needs help or protection." },
-
-  // Block 3 (Questions 21–30)
   { id: 21, text: "I can plan my time well on my own." },
   { id: 22, text: "With people I don't know, I can usually speak up and interact easily." },
   { id: 23, text: "When facing something I've never tried before, I usually feel excited." },
-  { id: 24, text: "Subtle elements in my physical environment, like lighting, background noise, or textures, can easily affect me." },
+  { id: 24, text: "Subtle elements in my physical environment, like lighting and background noise can easily affect me." },
   { id: 25, text: "Deep emotional connections between people are very important to me." },
   { id: 26, text: "I really enjoy thinking about complex, abstract, or deep questions." },
   { id: 27, text: "If I really want something, I actively go after it." },
-  { id: 28, text: "Once I make a decision, I tend to follow through rather than constantly changing my mind." },
+  { id: 28, text: "I prefer to stick with my decisions rather than keep changing my mind." },
   { id: 29, text: "I don't feel the need to blend in with others." },
   { id: 30, text: "I am willing to take care of others." },
-
-  // Block 4 (Reverse Scored Items: Questions 31–40)
-  { id: 31, text: "I feel uneasy when I have to make an important decision without any guidance." },
+  { id: 31, text: "I prefer having guidance when making important decisions." },
   { id: 32, text: "Spending a lot of time with people leaves me feeling drained." },
-  { id: 33, text: "I feel uncomfortable when things are unpredictable." },
+  { id: 33, text: "I prefer to stay with what feels familiar rather than explore new options." },
   { id: 34, text: "I sometimes have trouble noticing what others are trying to show or say." },
   { id: 35, text: "I don't usually spend much time thinking about my feelings." },
   { id: 36, text: "I don't care why things work; I only care about the result." },
@@ -54,7 +45,6 @@ const questions = [
   { id: 40, text: "I usually focus on my own needs first." }
 ];
 
-// Scrambled Mapping for 10 Interleaved Dimensions (4 items per dimension)
 const SCRAMBLED_DIMENSIONS = {
   IND: [1, 11, 21, 31],
   SOC: [2, 12, 22, 32],
@@ -68,10 +58,8 @@ const SCRAMBLED_DIMENSIONS = {
   NUR: [10, 20, 30, 40]
 };
 
-// Set of Questions that require reverse scoring calculation (Now IDs 31–40)
 const REVERSE_SCORED_IDS = new Set([31, 32, 33, 34, 35, 36, 37, 38, 39, 40]);
 
-// Helper Function: Calculates effective score for any question ID
 function getEffectiveScore(questionId, userRating) {
   if (REVERSE_SCORED_IDS.has(questionId)) {
     return 6 - userRating;
@@ -79,41 +67,32 @@ function getEffectiveScore(questionId, userRating) {
   return userRating;
 }
 
-// Animals Core Matrix (Updated Dimension Weights)
 const ANIMALS = [
-  { name: "Dolphin",  core: [["SOC", 1.2], ["NUR", 1.0], ["EMO", 0.8]] },
-  { name: "Whale",    core: [["EMO", 1.2], ["INS", 1.0], ["STA", 0.8]] },
-  { name: "Fox",      core: [["INS", 1.2], ["EXP", 1.0], ["IND", 0.8]] },
-  { name: "Lion",     core: [["ACT", 1.2], ["SLF", 1.0], ["SOC", 0.8]] },
-  { name: "Deer",     core: [["SEN", 1.2], ["EMO", 1.0], ["NUR", 0.8]] },
+  { name: "Dolphin", core: [["SOC", 1.2], ["NUR", 1.0], ["EMO", 0.8]] },
+  { name: "Whale", core: [["EMO", 1.2], ["INS", 1.0], ["STA", 0.8]] },
+  { name: "Fox", core: [["INS", 1.2], ["EXP", 1.0], ["IND", 0.8]] },
+  { name: "Lion", core: [["ACT", 1.2], ["SLF", 1.0], ["SOC", 0.8]] },
+  { name: "Deer", core: [["SEN", 1.2], ["EMO", 1.0], ["NUR", 0.8]] },
   { name: "Elephant", core: [["STA", 1.2], ["SEN", 1.0], ["NUR", 0.8]] },
-  { name: "Owl",      core: [["INS", 1.2], ["IND", 1.0], ["STA", 0.8]] },
-  { name: "Panda",    core: [["STA", 1.2], ["NUR", 1.0], ["SOC", 0.8]] },
-  { name: "Horse",    core: [["IND", 1.2], ["EXP", 1.0], ["ACT", 0.8]] },
-  { name: "Penguin",  core: [["EMO", 1.2], ["STA", 1.0], ["NUR", 0.8]] },
-  { name: "Duck",     core: [["SOC", 1.2], ["SLF", 1.0], ["EXP", 0.8]] },
-  { name: "Wolf",     core: [["IND", 1.2], ["EMO", 1.0], ["INS", 0.8]] }
+  { name: "Owl", core: [["INS", 1.2], ["IND", 1.0], ["STA", 0.8]] },
+  { name: "Panda", core: [["STA", 1.2], ["NUR", 1.0], ["SOC", 0.8]] },
+  { name: "Horse", core: [["IND", 1.2], ["EXP", 1.0], ["ACT", 0.8]] },
+  { name: "Penguin", core: [["EMO", 1.2], ["STA", 1.0], ["NUR", 0.8]] },
+  { name: "Duck", core: [["SOC", 1.2], ["SLF", 1.0], ["EXP", 0.8]] },
+  { name: "Wolf", core: [["IND", 1.2], ["EMO", 1.0], ["INS", 0.8]] }
 ];
 
-let selectedGender = "";
 let currentPage = 0;
 const pageSize = 5;
-const totalPages = Math.ceil(questions.length / pageSize); // 8 Pages
+const totalPages = Math.ceil(questions.length / pageSize);
 const userAnswers = {};
 
-// Function to handle proceeding from Step 1 to Step 2
 function goToGuidelines() {
-  // 1. Hide Landing Screen (Page 1)
   const landing = document.getElementById("landing-screen");
-  if (landing) {
-    landing.style.setProperty("display", "none", "important");
-  }
+  if (landing) landing.style.setProperty("display", "none", "important");
 
-  // 2. Show Guidelines Screen (Page 2)
   const guidelines = document.getElementById("guidelines-screen");
-  if (guidelines) {
-    guidelines.style.setProperty("display", "block", "important");
-  }
+  if (guidelines) guidelines.style.setProperty("display", "block", "important");
 }
 
 function startAssessment() {
@@ -123,15 +102,54 @@ function startAssessment() {
   renderPage(false);
 }
 
-function renderPage(shouldScroll = true) {
-  const container = document.getElementById("questions-container");
-  container.innerHTML = "";
+function renderQuestions(questionsForPage) {
+  const container = document.getElementById('questions-container');
+  if (!container) return;
+  
+  container.innerHTML = '';
 
+  questionsForPage.forEach((q) => {
+    const currentAnswer = userAnswers[q.id];
+
+    const card = document.createElement('div');
+    card.id = `q-card-${q.id}`;
+    card.className = 'question-item bg-[#ffffff] border border-borderClr rounded-xl p-6 mb-6 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.03)]';
+
+    card.innerHTML = `
+      <div class="question-header text-xs font-bold text-primary uppercase tracking-wider mb-2 text-center">
+        Question ${q.id} of 40
+      </div>
+      <p class="single-statement text-base font-semibold text-textMain text-center leading-relaxed my-4 max-w-[600px] mx-auto">
+        ${q.text}
+      </p>
+      <div class="scale-container flex justify-center items-center gap-3 sm:gap-4 max-w-[520px] mx-auto mt-5">
+        ${[1, 2, 3, 4, 5].map(value => {
+          const isSelected = currentAnswer === value;
+          return `
+            <button 
+              type="button" 
+              class="scale-btn w-10 sm:w-11 h-10 sm:h-11 flex-none rounded-full border-2 ${
+                isSelected 
+                  ? 'border-primary bg-primary text-white text-lg shadow-selected scale-105' 
+                  : 'border-[#a0aec0] bg-white text-primary text-base hover:border-primary hover:bg-[#f1f8e9] hover:-translate-y-0.5'
+              } font-bold inline-flex items-center justify-center cursor-pointer transition-all duration-200 touch-manipulation"
+              onclick="selectOption(${q.id},${value})">
+              ${value}
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function renderPage(shouldScroll = true) {
   const startIdx = currentPage * pageSize;
   const endIdx = Math.min(startIdx + pageSize, questions.length);
   const pageQuestions = questions.slice(startIdx, endIdx);
 
-  // Update Progress Header
   document.getElementById("page-indicator").innerText = `Page ${currentPage + 1} of ${totalPages}`;
  
   const answeredCount = Object.keys(userAnswers).length;
@@ -139,32 +157,8 @@ function renderPage(shouldScroll = true) {
   document.getElementById("progress-percent").innerText = `${percent}% Completed`;
   document.getElementById("progress-fill").style.width = `${percent}%`;
 
-  // Render Questions for current page
-  pageQuestions.forEach((q) => {
-    const qCard = document.createElement("div");
-    qCard.className = "question-item";
-    qCard.id = `q-card-${q.id}`;
+  renderQuestions(pageQuestions);
 
-    const selectedScore = userAnswers[q.id];
-
-    qCard.innerHTML = `
-      <div class="question-header">Question ${q.id} of ${questions.length}</div>
-      <div class="single-statement">${q.text}</div>
-      <div class="scale-container">
-        ${[1, 2, 3, 4, 5].map(score => `
-          <button
-            type="button"
-            class="scale-btn ${selectedScore === score ? 'selected' : ''}"
-            onclick="selectOption(${q.id},${score})">
-            ${score}
-          </button>
-        `).join('')}
-      </div>
-    `;
-    container.appendChild(qCard);
-  });
-
-  // Controls Navigation State
   document.getElementById("prev-btn").disabled = currentPage === 0;
  
   const nextBtn = document.getElementById("next-btn");
@@ -186,15 +180,15 @@ function selectOption(qId, score) {
   if (qCard) {
     const buttons = qCard.querySelectorAll(".scale-btn");
     buttons.forEach((btn, idx) => {
-      if (idx + 1 === score) {
-        btn.classList.add("selected");
+      const val = idx + 1;
+      if (val === score) {
+        btn.className = "scale-btn w-10 sm:w-11 h-10 sm:h-11 flex-none rounded-full border-2 border-primary bg-primary text-white text-lg shadow-selected scale-105 font-bold inline-flex items-center justify-center cursor-pointer transition-all duration-200 touch-manipulation";
       } else {
-        btn.classList.remove("selected");
+        btn.className = "scale-btn w-10 sm:w-11 h-10 sm:h-11 flex-none rounded-full border-2 border-[#a0aec0] bg-white text-primary text-base hover:border-primary hover:bg-[#f1f8e9] hover:-translate-y-0.5 font-bold inline-flex items-center justify-center cursor-pointer transition-all duration-200 touch-manipulation";
       }
     });
   }
 
-  // Dynamic progress update
   const answeredCount = Object.keys(userAnswers).length;
   const percent = Math.round((answeredCount / questions.length) * 100);
   document.getElementById("progress-percent").innerText = `${percent}% Completed`;
@@ -228,11 +222,6 @@ function prevPage() {
   }
 }
 
-// ... [Your existing questions array and SCRAMBLED_DIMENSIONS up here] ...
-
-// ==========================================================================
-// 1. SOUL ANIMAL DESCRIPTIONS DATABASE
-// ==========================================================================
 const SOUL_ANIMAL_DESCRIPTIONS = {
   Dolphin: {
     tagline: "The Social Connector",
@@ -292,7 +281,7 @@ const SOUL_ANIMAL_DESCRIPTIONS = {
   Elephant: {
     tagline: "The Steady Caregiver",
     paragraphs: [
-      "You tend to appreciate things that feel dependable and lasting. Once you commit yourself to someone or something, you don't give up easily. Your calm and grounded nature can make you a reassuring presence when things become uncertain.",
+      "You tend to appreciate things that feel dependable and lasting. Once you commit yourself to someone or something, you don't give up easily. Your calm presence helps others feel more secure when things are unpredictable.",
       "You value stability, loyalty, and taking care of the people who matter to you. You may not always express your care dramatically, but you show it through consistency—being there, remembering, helping, and keeping your word.",
       "You are someone people can lean on."
     ],
@@ -327,7 +316,7 @@ const SOUL_ANIMAL_DESCRIPTIONS = {
     paragraphs: [
       "You are naturally drawn toward new experiences and challenges, especially when they give you a sense of movement and possibility.",
       "You value freedom.",
-      "You would rather learn by doing than spend forever planning.You want room to explore, make your own choices, and experience life on your own terms. Too many rules, routines, or restrictions can make you feel like you're losing a part of yourself."
+      "You would rather learn by doing than spend forever planning. You want room to explore, make your own choices, and experience life on your own terms. Too many rules, routines, or restrictions can make you feel like you're losing a part of yourself."
     ],
     strength: "You have the courage to follow your own path.",
     challenge: "Too much freedom without direction can leave you scattered.",
@@ -336,8 +325,8 @@ const SOUL_ANIMAL_DESCRIPTIONS = {
   Penguin: {
     tagline: "The Loyal Heart",
     paragraphs: [
-      "You may not give your trust to everyone but when you do, you mean it.",
       "You value emotional connection, loyalty, and relationships that feel genuine and lasting. You are often more comfortable with a small circle of people you truly trust than a large network of superficial connections.",
+      "You may not give your trust to everyone but when you do, you mean it.",
       "You remember meaningful moments, and the people you care about tend to stay in your heart for a long time. You also appreciate stability and want relationships where you can feel secure enough to be completely yourself."
     ],
     strength: "Your loyalty runs deep.",
@@ -347,8 +336,8 @@ const SOUL_ANIMAL_DESCRIPTIONS = {
   Duck: {
     tagline: "The Playful Expressive",
     paragraphs: [
-      "You bring personality wherever you go.",
       "You enjoy expressing yourself, making people laugh, sharing experiences, and keeping things interesting. You may have a playful side that comes naturally, and you aren't afraid to let people see your personality.",
+      "You bring personality wherever you go.",
       "You enjoy variety and can become energized by new people, ideas, places, and experiences. Routine can be useful—but too much of it can make life feel predictable. Your expressiveness can make you memorable."
     ],
     strength: "You bring energy and personality into everyday moments.",
@@ -358,8 +347,8 @@ const SOUL_ANIMAL_DESCRIPTIONS = {
   Wolf: {
     tagline: "The Intuitive Individualist",
     paragraphs: [
-      "You walk your own path, but that doesn't mean you don't care deeply.",
       "You value independence and need space to think, feel, and make your own decisions. At the same time, you have a strong emotional world and can form deep connections with the people you genuinely trust.",
+      "You walk your own path, but that doesn't mean you don't care deeply.",
       "You may appear reserved at first, but there is often much more beneath the surface than people realize. You are drawn to authenticity and would rather have a few meaningful relationships than constantly surround yourself with people who don't truly understand you."
     ],
     strength: "You combine independence with emotional depth.",
@@ -368,12 +357,37 @@ const SOUL_ANIMAL_DESCRIPTIONS = {
   }
 };
 
-// ==========================================================================
-// 2. UPDATED FINISH QUIZ FUNCTION (WITH 4-SECOND BUFFER)
-// ==========================================================================
+function editAnswers() {
+  const completionScreen = document.getElementById("completion-screen");
+  if (completionScreen) {
+    completionScreen.style.display = "none";
+  }
+
+  document.getElementById("progress-header").style.display = "block";
+  document.getElementById("quiz-screen").style.display = "block";
+
+  renderPage(true);
+}
+
+// Step 1: Called when completing page 8 (Shows completion screen)
 function finishQuiz() {
   document.getElementById("progress-header").style.display = "none";
   document.getElementById("quiz-screen").style.display = "none";
+  
+  const completionScreen = document.getElementById("completion-screen");
+  if (completionScreen) {
+    completionScreen.style.display = "block";
+  }
+  
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Step 2: Called when clicking "Get My Results" on completion screen
+function submitAssessment() {
+  const completionScreen = document.getElementById("completion-screen");
+  if (completionScreen) {
+    completionScreen.style.display = "none";
+  }
 
   const loadingScreen = document.getElementById("loading-screen");
   const bufferFill = document.getElementById("buffer-progress-fill");
@@ -385,11 +399,9 @@ function finishQuiz() {
   bufferFill.style.width = "0%";
   bufferText.innerText = "0%";
 
-  // Calculate scores
   const result = calculateSoulAnimal(userAnswers);
 
-  // 4-Second Buffing Timer
-  const totalDuration = 4000;
+  const totalDuration = 3500; // Adjusted for a smoother load time
   const updateInterval = 30;
   let elapsedTime = 0;
 
@@ -403,97 +415,107 @@ function finishQuiz() {
     if (elapsedTime >= totalDuration) {
       clearInterval(timer);
 
-      // Hide loading screen & display step 4 results
       loadingScreen.style.display = "none";
-      document.getElementById("results-screen").style.display = "block";
-
-      // Populate full soul animal descriptions
       renderResultsScreen(result);
-
+      document.getElementById("results-screen").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, updateInterval);
 }
 
-// ==========================================================================
-// 3. RESULTS RENDERING HELPER FUNCTION
-// ==========================================================================
 function renderResultsScreen(result) {
-  // 1. Badge Type
-  document.getElementById("result-type-badge").innerText = result.resultType;
-
-  // 2. Render Dominant Main Animal (~80% Focus)
   const mainData = SOUL_ANIMAL_DESCRIPTIONS[result.main];
   const mainCardContainer = document.getElementById("main-animal-card");
 
+  mainCardContainer.className = "bg-[#f8fbf9] border-2 border-primary rounded-2xl p-4 sm:p-8 mb-8 text-left shadow-[0_0_20px_rgba(27,67,50,0.25)]";
+
   mainCardContainer.innerHTML = `
-    <div class="main-card-header">
-      <div class="main-card-subtitle">Primary Soul Animal</div>
-      <h2 class="main-card-title">You are the ${result.main}</h2>
-      <div class="main-card-tagline">${mainData.tagline}</div>
+    <div class="mb-6">
+      <div class="text-xs sm:text-sm font-extrabold text-primary uppercase tracking-widest mb-1">Primary Soul Animal</div>
+      <h2 class="text-3xl sm:text-4xl font-black text-[#1b4332] mb-1">You are the ${result.main}</h2>
+      <div class="text-base sm:text-lg font-bold text-tealAccent">${mainData.tagline}</div>
     </div>
-    <div class="main-card-body">
+    <div class="space-y-4 text-textMain text-base leading-relaxed">
       ${mainData.paragraphs.map(p => `<p>${p}</p>`).join("")}
       
-      <div class="strength-challenge-grid">
-        <div class="highlight-box strength-box">
-          <span class="highlight-title">Your Strength</span>
-          ${mainData.strength}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+        <div class="bg-primary-light border-l-4 border-primary p-4 rounded-r-lg">
+          <span class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Your Strength</span>
+          <p class="text-sm font-semibold text-textMain">${mainData.strength}</p>
         </div>
-        <div class="highlight-box challenge-box">
-          <span class="highlight-title">Your Challenge</span>
-          ${mainData.challenge}
+        <div class="bg-orange-50 border-l-4 border-orange-400 p-4 rounded-r-lg">
+          <span class="block text-xs font-bold text-orange-600 uppercase tracking-wider mb-1">Your Challenge</span>
+          <p class="text-sm font-semibold text-textMain">${mainData.challenge}</p>
         </div>
       </div>
 
-      <p class="at-your-best">${mainData.atYourBest}</p>
+      <p class="text-base font-bold italic text-[#1b4332] pt-2 border-t border-borderClr">${mainData.atYourBest}</p>
     </div>
   `;
 
-  // 3. Render Secondary Animal
   const secData = SOUL_ANIMAL_DESCRIPTIONS[result.secondary];
-  document.getElementById("secondary-animal-card").innerHTML = `
-    <div class="secondary-card-subtitle">Secondary Soul Animal</div>
-    <div class="secondary-card-title">${result.secondary}</div>
-    <div class="secondary-card-tagline">${secData.tagline}</div>
-    <div class="secondary-card-body">
-      <p>${secData.paragraphs[0]}</p>
-      <div class="secondary-mini-highlight strength-box">
-        <strong>Strength:</strong> ${secData.strength}
+  const secCardContainer = document.getElementById("secondary-animal-card");
+  secCardContainer.className = "bg-[#f8fbf9] border-2 border-[#2a9d8f] rounded-xl p-4 sm:p-6 mb-6 text-left shadow-[0_0_12px_rgba(42,157,143,0.18)]";
+  secCardContainer.innerHTML = `
+    <div class="text-xs sm:text-sm font-extrabold text-primary uppercase tracking-wider mb-1">Supporting Soul Animal</div>
+    <div class="text-3xl sm:text-3xl font-black text-[#1b4332] mb-1">${result.secondary}</div>
+    <div class="text-base font-bold text-tealAccent mb-4">${secData.tagline}</div>
+    <div class="space-y-3 text-base text-textMain">
+      <p class="leading-relaxed">${secData.paragraphs[0]}</p>
+      <div class="bg-primary-light p-3.5 rounded-lg border border-primary/20">
+        <strong class="text-primary text-base">Strength:</strong> <span class="text-base">${secData.strength}</span>
       </div>
-      <div class="secondary-mini-highlight challenge-box">
-        <strong>Challenge:</strong> ${secData.challenge}
+      <div class="bg-orange-50 p-3.5 rounded-lg border border-orange-200">
+        <strong class="text-orange-600 text-base">Challenge:</strong> <span class="text-base">${secData.challenge}</span>
       </div>
     </div>
   `;
 
-  // 4. Render Third Animal
   const thirdData = SOUL_ANIMAL_DESCRIPTIONS[result.third];
-  document.getElementById("third-animal-card").innerHTML = `
-    <div class="secondary-card-subtitle">Third Archetype</div>
-    <div class="secondary-card-title">${result.third}</div>
-    <div class="secondary-card-tagline">${thirdData.tagline}</div>
-    <div class="secondary-card-body">
-      <p>${thirdData.paragraphs[0]}</p>
-      <div class="secondary-mini-highlight strength-box">
-        <strong>Strength:</strong> ${thirdData.strength}
+  const thirdCardContainer = document.getElementById("third-animal-card");
+  thirdCardContainer.className = "bg-[#f8fbf9] border-2 border-[#2a9d8f] rounded-xl p-4 sm:p-6 mb-6 text-left shadow-[0_0_12px_rgba(42,157,143,0.18)]"; 
+  thirdCardContainer.innerHTML = `
+    <div class="text-xs sm:text-sm font-extrabold text-primary uppercase tracking-wider mb-1">Hidden Soul Animal</div>
+    <div class="text-3xl sm:text-3xl font-black text-[#1b4332] mb-1">${result.third}</div>
+    <div class="text-base font-bold text-tealAccent mb-4">${thirdData.tagline}</div>
+    <div class="space-y-3 text-base text-textMain">
+      <p class="leading-relaxed">${thirdData.paragraphs[0]}</p>
+      <div class="bg-primary-light p-3.5 rounded-lg border border-primary/20">
+        <strong class="text-primary text-base">Strength:</strong> <span class="text-base">${thirdData.strength}</span>
       </div>
-      <div class="secondary-mini-highlight challenge-box">
-        <strong>Challenge:</strong> ${thirdData.challenge}
+      <div class="bg-orange-50 p-3.5 rounded-lg border border-orange-200">
+        <strong class="text-orange-600 text-base">Challenge:</strong> <span class="text-base">${thirdData.challenge}</span>
       </div>
     </div>
   `;
 
-  // 5. Product Recommendation & WhatsApp Link
-  document.getElementById("recommended-item").innerText = `${result.recommendedProduct} Pendant`;
-  
-  const shareText = `I completed the assessment and my Soul Animal is the ${result.main} (${mainData.tagline})!`;
-  document.getElementById("whatsapp-link").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+// Dynamic updates for pendant images, titles, and WhatsApp link
+  const mainAnimal = result.main;
+  const mainAnimalLower = mainAnimal.toLowerCase();
+
+  const title1 = document.getElementById("pendant-title-1");
+  const title2 = document.getElementById("pendant-title-2");
+  const title3 = document.getElementById("pendant-title-3");
+
+  if (title1) title1.innerText = `The 925 Silver ${mainAnimal} Pendant`;
+  if (title2) title2.innerText = `Crafted Details of the ${mainAnimal} Pendant`;
+  if (title3) title3.innerText = `Wear Your ${mainAnimal} Spirit`;
+
+  const img1 = document.getElementById("pendant-img-1");
+  const img2 = document.getElementById("pendant-img-2");
+  const img3 = document.getElementById("pendant-img-3");
+
+  if (img1) img1.src = `images/pendants/${mainAnimalLower}-1.jpg`;
+  if (img2) img2.src = `images/pendants/${mainAnimalLower}-2.jpg`;
+  if (img3) img3.src = `images/pendants/${mainAnimalLower}-3.jpg`;
+
+ const whatsappBtn = document.getElementById("whatsapp-link");
+  if (whatsappBtn) {
+    const shareText = `Hi! I'm interested in the 925 Sterling Silver ${result.main} Pendant, as well as the pendants for my other two Soul Animals, ${result.secondary} and ${result.third}. Could you share more details?`;
+    whatsappBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+  }
 }
 
-// ... [Your existing calculateSoulAnimal function below] ...
-
-// Deterministic 10-Dimension Engine (Corrected Reverse Scoring Integration)
 function calculateSoulAnimal(answers) {
   const D = {};
 
@@ -505,7 +527,6 @@ function calculateSoulAnimal(answers) {
     D[dim] = sum / qIndices.length;
   }
 
-  // Mean profile baseline across all 10 dimensions
   const M = Object.values(D).reduce((acc, v) => acc + v, 0) / 10.0;
 
   const x = {};
