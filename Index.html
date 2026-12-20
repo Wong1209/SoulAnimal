@@ -64,12 +64,22 @@
 
   <div class="container bg-[#ffffff] rounded-none lg:rounded-2xl shadow-none w-full max-w-[720px] p-6 sm:p-10 lg:p-10 transition-all duration-300 mx-auto">
     
-    <div id="landing-screen" class="hero-card bg-[#f7e8d5] rounded-3xl p-6 sm:p-10 lg:p-16 pb-0 min-h-[520px] flex flex-col lg:flex-row justify-between items-center lg:items-end w-full max-w-[1200px] mx-auto shadow-hero relative overflow-hidden text-center lg:text-left">
+    <div id="landing-screen" class="hero-card bg-[#f7e8d5] rounded-3xl pt-16 sm:pt-10 lg:pt-16 px-6 sm:px-10 lg:px-16 pb-0 min-h-[520px] flex flex-col lg:flex-row justify-between items-center lg:items-end w-full max-w-[1200px] mx-auto shadow-hero relative overflow-hidden text-center lg:text-left">
+
+      <!-- Language Switcher (EN -> CN) -->
+      <a
+        href="index_cn.html"
+        aria-label="Switch language to Chinese"
+        class="lang-switch-btn absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-[#1b4332] text-xs sm:text-sm font-bold border border-[#1b4332]/20 shadow-sm transition-all duration-200 hover:-translate-y-0.5 no-underline"
+      >
+        <span>🌐</span>
+        <span>中文</span>
+      </a>
       
       <!-- ================================================================= -->
       <!-- 1. MOBILE VERSION ONLY (Hidden on Tablets & Desktop)              -->
       <!-- ================================================================= -->
-      <div class="block sm:hidden w-full pt-12 text-center">
+      <div class="block sm:hidden w-full pt-4 text-center">
         
         <!-- Mobile Main Heading -->
         <h1 class="hero-heading text-[40px] font-extrabold text-[#111827] leading-none mb-6 tracking-tight">
@@ -139,8 +149,7 @@
       <div class="hidden lg:flex w-full flex-row justify-between items-end text-left">
         
         <!-- Desktop Left Text Column -->
-        <!-- Example: Moves the entire paragraph/heading block 20px right and 15px down -->
-<div class="hero-left flex-1 max-w-[48%] pb-32 flex flex-col justify-center items-start translate-x-[0px] -translate-y-[50px]">
+        <div class="hero-left flex-1 max-w-[48%] pb-32 flex flex-col justify-center items-start translate-x-[0px] -translate-y-[50px]">
           
           <h1 class="hero-heading text-[4.3rem] font-extrabold text-[#111827] leading-none mb-9 tracking-tight">
             Your <span class="text-[#0d9488]">soul animal</span> is waiting to be discovered.

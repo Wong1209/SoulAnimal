@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>灵魂动物人格档案测评</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#2e7d32',
+              hover: '#1b5e20',
+              light: '#e8f5e9',
+            },
+            tealAccent: '#0d9488',
+            heroBg: '#f7e8d5',
+            appBg: '#f8fafc',
+            textMain: '#111827',
+            textMuted: '#4b5563',
+            borderClr: '#e2e8f0',
+          },
+          boxShadow: {
+            card: '0 20px 25px -5px rgba(0, 0, 0, 0.05)',
+            hero: '0 10px 30px rgba(0, 0, 0, 0.03)',
+            btn: '0 4px 14px rgba(46, 125, 50, 0.35)',
+            btnHover: '0 6px 20px rgba(46, 125, 50, 0.45)',
+            selected: '0 0 12px rgba(46, 125, 50, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Container dynamic sizing rule for landing page */
+    .container:has(#landing-screen:not([style*="display: none"])) {
+      max-width: 1400px !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    @keyframes spin-custom {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .animate-spin-custom {
+      animation: spin-custom 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#ffffff] text-textMain font-sans flex justify-center items-center min-h-screen p-0 lg:p-8 overflow-x-hidden">
+
+  <div class="container bg-[#ffffff] rounded-none lg:rounded-2xl shadow-none w-full max-w-[720px] p-6 sm:p-10 lg:p-10 transition-all duration-300 mx-auto">
+    
+    <div id="landing-screen" class="hero-card bg-[#f7e8d5] rounded-3xl pt-16 sm:pt-10 lg:pt-16 px-6 sm:px-10 lg:px-16 pb-0 min-h-[520px] flex flex-col lg:flex-row justify-between items-center lg:items-end w-full max-w-[1200px] mx-auto shadow-hero relative overflow-hidden text-center lg:text-left">
+
+      <!-- Language Switcher (CN -> EN) -->
+      <a
+        href="index.html"
+        aria-label="切换语言为英文"
+        class="lang-switch-btn absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-[#1b4332] text-xs sm:text-sm font-bold border border-[#1b4332]/20 shadow-sm transition-all duration-200 hover:-translate-y-0.5 no-underline"
+      >
+        <span>🌐</span>
+        <span>EN</span>
+      </a>
+      
+      <!-- ================================================================= -->
+      <!-- 1. MOBILE VERSION ONLY (Hidden on Tablets & Desktop)              -->
+      <!-- ================================================================= -->
+      <div class="block sm:hidden w-full pt-4 text-center">
+        
+        <!-- Mobile Main Heading -->
+        <h1 class="hero-heading text-[38px] font-extrabold text-[#111827] leading-tight mb-6 tracking-tight">
+          你的<span class="text-[#0d9488]">灵魂动物</span>正等待被发现。
+        </h1>
+        
+        <!-- Mobile Subtitle Paragraph -->
+        <p class="hero-subtext text-lg text-[#4b5563] leading-snug mb-6">
+          这场简短的测验将揭示你可能还不知道的内心秘密。
+        </p>
+
+        <!-- Mobile Action Container -->
+        <div class="hero-action-container w-full flex flex-col items-center">
+          <p class="cta-subtitle text-base font-bold text-[#535151] mb-3 tracking-wide">
+            如果你准备好了：
+          </p>
+          <button type="button" class="discover-btn inline-flex items-center justify-center py-3.5 px-8 bg-[#2e7d32] hover:bg-[#1b5e20] text-white text-lg font-extrabold rounded-xl border-none cursor-pointer shadow-btn transition-all duration-200" onclick="goToGuidelines()">
+            探索我的灵魂动物
+          </button>
+        </div>
+
+        <!-- Mobile Image -->
+        <div class="w-full flex justify-center items-end mt-6">
+          <img src="Soul Animal.png" alt="灵魂动物角色插画" class="hero-image w-full max-w-[300px] h-auto max-h-[420px] object-contain block" />
+        </div>
+
+      </div>
+
+
+      <!-- ================================================================= -->
+      <!-- 2. TABLET VERSION ONLY (Hidden on Mobile & Desktop)               -->
+      <!-- ================================================================= -->
+      <div class="hidden sm:block lg:hidden w-full pt-8 text-center">
+        
+        <!-- Tablet Main Heading -->
+        <h1 class="hero-heading text-4xl font-extrabold text-[#111827] leading-tight mb-6 tracking-tight">
+          你的<span class="text-[#0d9488]">灵魂动物</span>正等待被发现。
+        </h1>
+        
+        <!-- Tablet Subtitle Paragraph -->
+        <p class="hero-subtext text-xl text-[#4b5563] leading-relaxed mb-7">
+          这场简短的测验将揭示你可能还不知道的内心秘密。
+        </p>
+
+        <!-- Tablet Action Container -->
+        <div class="hero-action-container w-full flex flex-col items-center">
+          <p class="cta-subtitle text-sm font-bold text-[#535151] mb-[10px] tracking-wide">
+            如果你准备好了：
+          </p>
+          <button type="button" class="discover-btn inline-flex items-center justify-center py-3.5 px-8 bg-[#2e7d32] hover:bg-[#1b5e20] text-white text-base font-extrabold rounded-xl border-none cursor-pointer shadow-btn transition-all duration-200" onclick="goToGuidelines()">
+            探索我的灵魂动物
+          </button>
+        </div>
+
+        <!-- Tablet Image -->
+        <div class="w-full flex justify-center items-end mt-8">
+          <img src="Soul Animal.png" alt="灵魂动物角色插画" class="hero-image w-full max-w-[360px] h-auto max-h-[480px] object-contain block translate-y-10" />
+        </div>
+
+      </div>
+
+
+      <!-- ================================================================= -->
+      <!-- 3. DESKTOP VERSION ONLY (Hidden on Mobile & Tablets)              -->
+      <!-- ================================================================= -->
+      <div class="hidden lg:flex w-full flex-row justify-between items-end text-left">
+        
+        <!-- Desktop Left Text Column -->
+        <div class="hero-left flex-1 max-w-[48%] pb-32 flex flex-col justify-center items-start translate-x-[0px] -translate-y-[50px]">
+          
+          <h1 class="hero-heading text-[4.1rem] font-extrabold text-[#111827] leading-tight mb-8 tracking-tight">
+            你的<span class="text-[#0d9488]">灵魂动物</span><br>正等待被发现。
+          </h1>
+          
+          <p class="hero-subtext text-2xl text-[#4b5563] leading-relaxed mb-8">
+            这场简短的测验将揭示你<br>
+            可能还不知道的内心秘密。
+          </p>
+
+          <div class="hero-action-container w-full flex flex-col items-start">
+            <p class="cta-subtitle text-base font-bold text-[#535151] mb-3 tracking-wide">
+              如果你准备好了：
+            </p>
+            <button type="button" class="discover-btn inline-flex items-center justify-center py-4 px-10 bg-[#2e7d32] hover:bg-[#1b5e20] text-white text-lg font-extrabold rounded-xl border-none cursor-pointer shadow-btn transition-all duration-200 tracking-wider" onclick="goToGuidelines()">
+              探索我的灵魂动物
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Desktop Right Image Column -->
+        <div class="hero-right flex-1 max-w-[52%] flex justify-end items-end h-full mr-10">
+          <img src="Soul Animal.png" alt="灵魂动物角色插画" class="hero-image w-full max-w-[560px] h-auto object-contain block translate-y-16" />
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="guidelines-screen" style="display: none;">
+      <h2 class="text-2xl sm:text-[28px] font-extrabold mb-6 text-center">测评指引</h2>
+      
+      <ul class="guidance-list list-none p-0 my-8 flex flex-col gap-4">
+        <li class="guidance-item flex items-start gap-3 bg-white/80 p-4 rounded-lg border border-borderClr">
+          <span class="tick-icon text-xl leading-snug">✔️</span> 
+          <span class="guidance-text text-base sm:text-[1.05rem] leading-relaxed text-textMain">请真诚、自然地回答每一道题目。</span>
+        </li>
+        <li class="guidance-item flex items-start gap-3 bg-white/80 p-4 rounded-lg border border-borderClr">
+          <span class="tick-icon text-xl leading-snug">✔️</span> 
+          <span class="guidance-text text-base sm:text-[1.05rem] leading-relaxed text-textMain">选择最符合你真实感受的选项。</span>
+        </li>
+        <li class="guidance-item flex items-start gap-3 bg-white/80 p-4 rounded-lg border border-borderClr">
+          <span class="tick-icon text-xl leading-snug">✔️</span> 
+          <span class="guidance-text text-base sm:text-[1.05rem] leading-relaxed text-textMain">完成整个测评大约需要 5–7 分钟。</span>
+        </li>
+      </ul>
+
+      <div class="action-block text-center mt-8">
+        <button type="button" class="start-btn py-3.5 px-10 text-lg font-bold text-white bg-primary rounded-lg border-none cursor-pointer transition-colors duration-200 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 touch-manipulation" onclick="startAssessment()">开始测评</button>
+      </div>
+    </div>
+
+    <div id="progress-header" class="progress-header mb-4 hidden" role="region" aria-label="测评进度">
+      <div class="progress-info flex justify-between items-center mb-2 text-sm font-bold text-textMuted">
+        <span id="page-indicator">第 1 页 / 共 8 页</span>
+        <span id="progress-percent">已完成 0%</span>
+      </div>
+      <div class="progress-bar-bg bg-borderClr h-2 rounded-full overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar-fill bg-primary h-full w-0 transition-[width] duration-300 ease-in-out" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="quiz-screen" class="max-w-[720px] mx-auto" style="display: none;">
+      
+     <div class="scale-legend-container px-2 py-2 mt-2 mb-6">
+        <p class="legend-instruction text-sm font-bold text-textMain text-center mb-2">每道题请选择其中一个圆圈。</p>
+        <div class="legend-scale-row flex justify-center items-start gap-2 sm:gap-3 w-full mx-auto">
+          <div class="legend-item flex flex-col items-center w-[48px] sm:w-[60px] text-center">
+            <div class="legend-circle w-7 sm:w-9 h-7 sm:h-9 border-2 border-primary rounded-full flex items-center justify-center font-bold text-primary text-xs sm:text-sm bg-white mb-1">1</div>
+            <span class="legend-label text-[0.68rem] sm:text-xs text-textMuted font-medium text-center leading-tight">非常不同意</span>
+          </div>
+          <div class="legend-item flex flex-col items-center w-[48px] sm:w-[60px] text-center">
+            <div class="legend-circle w-7 sm:w-9 h-7 sm:h-9 border-2 border-primary rounded-full flex items-center justify-center font-bold text-primary text-xs sm:text-sm bg-white mb-1">2</div>
+            <span class="legend-label text-[0.68rem] sm:text-xs text-textMuted font-medium text-center leading-tight">不同意</span>
+          </div>
+          <div class="legend-item flex flex-col items-center w-[48px] sm:w-[60px] text-center">
+            <div class="legend-circle w-7 sm:w-9 h-7 sm:h-9 border-2 border-primary rounded-full flex items-center justify-center font-bold text-primary text-xs sm:text-sm bg-white mb-1">3</div>
+            <span class="legend-label text-[0.68rem] sm:text-xs text-textMuted font-medium text-center leading-tight">中立</span>
+          </div>
+          <div class="legend-item flex flex-col items-center w-[48px] sm:w-[60px] text-center">
+            <div class="legend-circle w-7 sm:w-9 h-7 sm:h-9 border-2 border-primary rounded-full flex items-center justify-center font-bold text-primary text-xs sm:text-sm bg-white mb-1">4</div>
+            <span class="legend-label text-[0.68rem] sm:text-xs text-textMuted font-medium text-center leading-tight">同意</span>
+          </div>
+          <div class="legend-item flex flex-col items-center w-[48px] sm:w-[60px] text-center">
+            <div class="legend-circle w-7 sm:w-9 h-7 sm:h-9 border-2 border-primary rounded-full flex items-center justify-center font-bold text-primary text-xs sm:text-sm bg-white mb-1">5</div>
+            <span class="legend-label text-[0.68rem] sm:text-xs text-textMuted font-medium text-center leading-tight">非常同意</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="pagination-controls flex justify-between items-center mt-8 pt-4 border-t border-borderClr">
+        <button type="button" id="prev-btn" class="nav-btn py-3 px-7 text-base font-semibold rounded-lg border border-borderClr bg-white text-textMuted cursor-pointer transition-all duration-200 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation" onclick="prevPage()">上一页</button>
+        <button type="button" id="next-btn" class="nav-btn primary py-3 px-7 text-base font-semibold rounded-lg border-none bg-primary text-white cursor-pointer transition-all duration-200 hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation" onclick="nextPage()">下一页</button>
+      </div>
+
+    </div><!-- COMPLETION SCREEN -->
+    <div id="completion-screen" class="max-w-[540px] mx-auto text-center py-10 px-4" style="display: none;">
+      <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
+        <span class="text-3xl">🎉</span>
+      </div>
+      
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-textMain mb-3">你已完成全部测评！</h2>
+      <p class="text-textMuted text-base sm:text-lg mb-8 leading-relaxed">
+        40 道题目已全部作答。点击下方按钮，生成并查看你的专属灵魂动物档案。
+      </p>
+
+      <button 
+        type="button" 
+        class="py-4 px-10 text-lg font-extrabold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-btn transition-all duration-200 cursor-pointer touch-manipulation" 
+        onclick="submitAssessment()">
+        查看我的结果
+      </button>
+
+      <!-- Small Edit Answers Link -->
+      <button 
+        type="button" 
+        class="block w-full text-center text-sm font-semibold text-textMuted hover:text-primary transition-colors cursor-pointer" 
+        style="margin-top: 24px;" 
+        onclick="editAnswers()">
+        修改我的答案
+      </button>
+    </div>
+
+    <div id="loading-screen" class="w-full max-w-full mx-auto text-center px-4" style="display: none;">
+      <div class="spinner-container flex justify-center mb-6">
+        <div class="loading-spinner w-14 h-14 border-4 border-borderClr border-t-primary rounded-full animate-spin-custom"></div>
+      </div>
+      <h2 class="loading-title text-2xl font-extrabold text-textMain mb-2">正在分析你的人格档案……</h2>
+      <p class="loading-subtitle text-sm text-textMuted mb-8 leading-relaxed">正在计算维度权重并匹配你的灵魂动物原型。</p>
+      
+      <div class="buffer-progress-bar-bg bg-borderClr h-3 rounded-full overflow-hidden mb-3">
+        <div class="buffer-progress-bar-fill bg-gradient-to-r from-primary to-tealAccent h-full w-0 rounded-full transition-[width] duration-75 ease-linear" id="buffer-progress-fill"></div>
+      </div>
+      <span id="buffer-percent-text" class="buffer-percent-text text-sm font-bold text-primary">0%</span>
+    </div>
+
+    <div id="results-screen" class="w-full max-w-[760px] mx-auto text-center px-1 sm:px-6 py-6" style="display: none;">
+      <div class="results-header-container mb-10">
+        <h1 class="results-main-heading text-3xl sm:text-4xl font-extrabold text-[#1b4332] mb-2">你的灵魂动物档案</h1>
+        <p class="results-lead-text text-[#52796f] text-base sm:text-lg">以下是你的作答所揭示的内在画像：</p>
+      </div>
+
+      <div id="main-animal-card" class="animal-card main-card bg-gradient-to-b from-[#f7fbf8] to-white border-2 border-[#52b788] rounded-2xl p-6 sm:p-10 mb-12 shadow-[0_15px_35px_rgba(45,106,79,0.12)] text-left"></div>
+
+      <div class="secondary-section-title text-center mt-12 my-8">
+        <h2 class="text-2xl text-[#1b4332] font-extrabold mb-3 sm:mb-4">你的灵魂里，还有尚未被发掘的秘密...</h2>
+        <p class="text-[#52796f] text-sm sm:text-base mb-12">
+          除了最能代表你的那只动物之外，还有另外两只悄然从你的人格深处浮现。它们的存在折射出更细腻的面向，藏在你的日常表象之下...
+        </p>
+      </div>
+
+      <div class="secondary-animals-grid grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 mb-12 text-left">
+        <div id="secondary-animal-card" class="animal-card secondary-card bg-white p-6 rounded-2xl border border-[#b7e4c7] shadow-[0_10px_30px_rgba(27,67,50,0.05)]"></div>
+        <div id="third-animal-card" class="animal-card secondary-card bg-white p-6 rounded-2xl border border-[#b7e4c7] shadow-[0_10px_30px_rgba(27,67,50,0.05)]"></div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PENDANT STORYTELLING & WHATSAPP SECTION                           -->
+      <!-- ================================================================= -->
+      <section id="pendant-showcase-section" class="mt-12 max-w-[680px] mx-auto text-center px-2 sm:px-4">
+        
+        <!-- Narrative Lead -->
+        <p class="text-xl sm:text-3xl font-extrabold text-[#1b4332] mb-10 leading-tight">
+          你或许以为这就是终点，<br>
+          但其实，这只是故事的开始...
+        </p>
+        
+        <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-10">
+          既然已经找到了你的灵魂动物，何不把这份力量随身相伴？
+        </p>
+        
+        <p class="text-xl sm:text-2xl font-extrabold text-[#1b4332] mb-10 leading-tight">
+          为你隆重介绍
+        </p>
+
+        <!-- Image 1 Container -->
+        <div class="pendant-image-card bg-white border border-[#b7e4c7] rounded-2xl p-4 shadow-sm mb-8">
+          <img id="pendant-img-1" src="pendant-1.jpg" alt="纯银吊坠设计 1" class="w-full max-w-[420px] mx-auto h-auto rounded-xl object-contain block" />
+          <span id="pendant-title-1" class="block text-sm font-bold text-[#1b4332] mt-3 uppercase tracking-wider">纯银吊坠</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-8">
+          以你的灵魂动物精神为灵感，这款银饰吊坠让你的发现真实可见
+        </p>
+
+        <!-- Image 2 Container -->
+        <div class="pendant-image-card bg-white border border-[#b7e4c7] rounded-2xl p-4 shadow-sm mb-8">
+          <img id="pendant-img-2" src="pendant-2.jpg" alt="纯银吊坠设计 2" class="w-full max-w-[420px] mx-auto h-auto rounded-xl object-contain block" />
+          <span id="pendant-title-2" class="block text-sm font-bold text-[#1b4332] mt-3 uppercase tracking-wider">纯银吊坠</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-8">
+          <span class="font-bold text-[#111827]">采用 925 纯银打造。</span><br>
+          每一件吊坠都经过用心构思，倾注专注、精密工艺与热爱雕琢而成。
+        </p>
+
+        <!-- Image 3 Container -->
+        <div class="pendant-image-card bg-white border border-[#b7e4c7] rounded-2xl p-4 shadow-sm mb-8">
+          <img id="pendant-img-3" src="pendant-3.jpg" alt="纯银吊坠设计 3" class="w-full max-w-[420px] mx-auto h-auto rounded-xl object-contain block" />
+          <span id="pendant-title-3" class="block text-sm font-bold text-[#1b4332] mt-3 uppercase tracking-wider">纯银吊坠</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-10">
+          我们将深藏于心的自我，化作可以贴近胸口、亲手触摸与佩戴的珍贵信物。
+        </p>
+
+        <p class="text-2xl sm:text-3xl font-extrabold text-[#1b4332] mb-10 leading-tight">
+          “灵魂中隐秘的一角，<br>
+          以可触碰的形态凝练成真。”
+        </p>
+        <!-- Section Divider Rule -->
+        <hr class="border-t-2 border-[#b7e4c7] my-12 w-3/4 mx-auto" />
+
+        <!-- ================================================================= -->
+        <!-- COMPANY INTRODUCTION: WHY CHOOSE US?                              -->
+        <!-- ================================================================= -->
+        <div class="about-us-section my-10 max-w-[600px] mx-auto text-center">
+    
+          <!-- Heading -->
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-[#1b4332] mb-8 underline underline-offset-8 decoration-[#1b4332]">
+            关于我们
+          </h3>
+
+          <!-- Tagline -->
+          <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-8">
+            我们是 <strong class="font-bold text-[#111827]">YCL Concepts</strong>，<br>
+            我们相信珠宝不只是配饰——<br>
+            它更能成为你是谁的象征。
+          </p>
+
+          <!-- Process Image 1 -->
+          <div class="craft-image-card bg-white rounded-2xl overflow-hidden shadow-sm mb-6 -mx-3 sm:-mx-5">
+            <img id="process-img-1" src="Process 1.jpeg" alt="银饰制作工艺 1" class="w-full h-auto object-contain block" />
+          </div>
+
+          <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-8 px-2">
+            凭借多年的珠宝制造经验，我们坚持以高度专注与细节考究打造每一件独特作品。
+          </p>
+
+          <!-- Process Image 2 -->
+          <div class="craft-image-card bg-white rounded-2xl overflow-hidden shadow-sm mb-6 -mx-3 sm:-mx-5">
+            <img id="process-img-2" src="Process 2.jpeg" alt="银饰制作工艺 2" class="w-full h-auto object-contain block" />
+          </div>
+
+          <p class="text-base sm:text-lg text-[#4b5563] leading-relaxed mb-8 px-2">
+            我们的吊坠甄选正统 925 纯银制作，将匠心设计与扎实工艺融为一体。
+          </p>
+
+          <!-- Process Image 3 -->
+          <div class="craft-image-card bg-white rounded-2xl overflow-hidden shadow-sm mb-6 -mx-3 sm:-mx-5">
+            <img id="process-img-3" src="Process 3.jpeg" alt="银饰制作工艺 3" class="w-full h-auto object-contain block" />
+          </div>
+
+          <p class="text-base sm:text-lg text-[#4b5563] font-medium leading-relaxed mb-0">
+            你的信任对我们至关重要。我们始终致力于打造品质可靠的珠宝，让你佩戴得安心、自信。
+          </p>
+
+          <!-- Divider Line with Equal Up and Down Spacing -->
+          <hr class="border-t-2 border-[#b7e4c7] mt-10 mb-10 w-3/4 mx-auto" />
+
+        </div>
+
+        <!-- Hidden Secrets & WhatsApp CTA Block -->
+        <div class="cta-card bg-gradient-to-br from-[#1b4332] to-[#2d6a4f] text-white p-8 sm:p-10 rounded-2xl text-center shadow-lg border border-[#2d6a4f] mt-12">
+          
+          <p class="text-xl sm:text-2xl font-bold text-white mb-4">
+            你的灵魂还藏着更多秘密...
+          </p>
+
+          <p class="text-sm sm:text-base text-[#d8f3dc] leading-relaxed mb-6">
+            另外两只灵魂动物代表了你不同的面向；就像你的主灵魂动物一样，它们各自也有专属吊坠等待被看见。
+          </p>
+
+          <p class="text-base font-bold text-[#fdffb6] mb-6">
+            好奇它们长什么样吗？
+          </p>
+
+          <p class="text-sm sm:text-base text-[#b7e4c7] leading-relaxed mb-8">
+            通过 WhatsApp 联系我们，获取更多详情。
+          </p>
+
+          <a id="whatsapp-link" href="#" target="_blank" class="cta-btn whatsapp-btn block w-full max-w-[380px] mx-auto mt-8 sm:mt-10 py-4 px-8 bg-[#25d366] hover:bg-[#20ba5a] text-white text-base sm:text-lg font-extrabold rounded-full no-underline transition-all duration-200 hover:-translate-y-0.5 shadow-md">
+            点击了解更多详情
+          </a>
+
+        </div>
+
+      </section>
+
+  </div>
+
+  <script src="index_cn.js"></script>
+</body>
+</html>
