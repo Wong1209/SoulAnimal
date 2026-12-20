@@ -422,7 +422,7 @@ function submitAssessment() {
     }
   }, updateInterval);
 }
-
+ 
 function renderResultsScreen(result) {
   const mainData = SOUL_ANIMAL_DESCRIPTIONS[result.main];
   const mainCardContainer = document.getElementById("main-animal-card");

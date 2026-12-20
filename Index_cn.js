@@ -415,7 +415,7 @@ function submitAssessment() {
   bufferText.innerText = "0%";
 
   const result = calculateSoulAnimal(userAnswers);
-
+ 
   const totalDuration = 3500;
   const updateInterval = 30;
   let elapsedTime = 0;
